@@ -19,8 +19,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/nebula-lebar.webp" media="(min-aspect-ratio: 4/5)">
-<link rel="preload" as="image" href="img/nebula-tegak.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="img/nebula-lebar.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/bintang-a.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/bintang-b.webp" fetchpriority="high">
+<link rel="preload" as="image" fetchpriority="high" href="img/nebula-tegak.webp" media="(max-aspect-ratio: 4/5)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Yayasan Taqwa Cerdas Kreatif","alternateName":"Alfa Centauri Schools","url":"https://alfacentauri.sch.id/yayasan/","slogan":"To be the finest school in the world","address":{"@type":"PostalAddress","streetAddress":"Jl. Diponegoro No. 48","addressLocality":"Bandung","addressRegion":"Jawa Barat","addressCountry":"ID"},"sameAs":["https://www.linkedin.com/company/yayasan-taqwa-cerdas-kreatif/"],
 "subOrganization":[
@@ -171,7 +173,7 @@ main,footer.kaki{position:relative;z-index:2}
 .planet .cincin-b,.planet .cincin-d{position:absolute;left:20px;top:35px;width:100px;height:18px;background:url(img/planet-cincin.webp) center/100% 100% no-repeat;pointer-events:none}
 .planet .cincin-b{clip-path:inset(0 0 52% 0)}
 .planet .cincin-d{clip-path:inset(48% 0 0 0)}
-.planet .nama{position:absolute;left:50%;top:80px;transform:translateX(-50%);font:700 13px/1 var(--f-teks);color:var(--putih);white-space:nowrap;text-shadow:0 1px 2px #050B1A,0 0 10px #050B1A,0 0 18px rgba(5,11,26,.9);transition:opacity .4s}
+.planet .nama{opacity:clamp(0,calc((var(--e,1) - .75) * 4),1);position:absolute;left:50%;top:80px;transform:translateX(-50%);font:700 13px/1 var(--f-teks);color:var(--putih);white-space:nowrap;text-shadow:0 1px 2px #050B1A,0 0 10px #050B1A,0 0 18px rgba(5,11,26,.9);transition:opacity .4s}
 .planet.aktif button{transform:scale(1.4)}
 .planet.aktif .cahaya{opacity:1}
 .semesta-judul{position:absolute;left:0;right:0;top:clamp(84px,12svh,120px);z-index:2;text-align:center;padding-inline:20px;transition:transform .7s var(--ease);transform-origin:50% 0;text-shadow:0 2px 24px rgba(5,11,26,.9)}
@@ -589,20 +591,20 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
     <h2 class="sr" id="judul-nilai" data-en="Our three words">Tiga kata kami</h2>
     <div class="layar taqwa aktif" data-n="0">
       <div class="sinar" aria-hidden="true"></div>
-      <img class="khatam" src="img/khatam.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="khatam" data-src="img/khatam.webp" alt="" aria-hidden="true" decoding="async">
       <div id="butir" aria-hidden="true"></div>
       <!-- Usulan isi slot (diputuskan Yayasan): taqwa-1 SMA/SMP (munaqosyah, tahfidz) · taqwa-2 LCDU · cerdas-1 SD (sains) · cerdas-2 English Now · kreatif-1 Daycare/TK · kreatif-2 SMP · kreatif-3 SMA. -->
       <!-- Slot foto: Taqwa 2, Cerdas 2, Kreatif 3. Tiap slot boleh berisi 1–3 <img> di dalam .foto; bila lebih dari satu, foto berganti tiap 6 detik. -->
-      <figure class="lengkung" data-slot="taqwa-1" style="left:7%;top:24%" aria-hidden="true"><span class="foto"><img src="img/munaqosyah.webp" alt=""></span></figure>
-      <figure class="lengkung kanan" data-slot="taqwa-2" style="right:7%;top:40%;animation-delay:-3s" aria-hidden="true"><span class="foto"><img src="img/siswa-membaca.webp" alt=""></span></figure>
+      <figure class="lengkung" data-slot="taqwa-1" style="left:7%;top:24%" aria-hidden="true"><span class="foto"><img data-src="img/munaqosyah.webp" alt="" decoding="async"></span></figure>
+      <figure class="lengkung kanan" data-slot="taqwa-2" style="right:7%;top:40%;animation-delay:-3s" aria-hidden="true"><span class="foto"><img data-src="img/siswa-membaca.webp" alt="" decoding="async"></span></figure>
       <div class="isi"><p class="kata-taqwa" aria-label="Taqwa"><span class="huruf" style="--i:0" aria-hidden="true">T</span><span class="huruf" style="--i:1" aria-hidden="true">a</span><span class="huruf" style="--i:2" aria-hidden="true">q</span><span class="huruf" style="--i:3" aria-hidden="true">w</span><span class="huruf" style="--i:4" aria-hidden="true">a</span></p><p class="arti" data-en="Manners and worship come before knowledge.">Adab dan ibadah menjadi dasar sebelum ilmu.</p></div>
     </div>
     <div class="layar cerdas" data-n="1">
       <svg class="jaring" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g><circle cx="120" cy="160" r="4"/><circle cx="300" cy="90" r="5" style="animation-delay:-.5s"/><circle cx="430" cy="220" r="4" style="animation-delay:-1s"/><circle cx="250" cy="330" r="3" style="animation-delay:-1.5s"/><circle cx="880" cy="120" r="5" style="animation-delay:-.3s"/><circle cx="1060" cy="200" r="4" style="animation-delay:-1.2s"/><circle cx="980" cy="360" r="3" style="animation-delay:-2s"/><circle cx="820" cy="300" r="4" style="animation-delay:-.8s"/><circle cx="180" cy="620" r="4" style="animation-delay:-1.7s"/><circle cx="340" cy="700" r="3"/><circle cx="470" cy="600" r="5" style="animation-delay:-2.2s"/><circle cx="860" cy="640" r="4" style="animation-delay:-.9s"/><circle cx="1040" cy="590" r="5" style="animation-delay:-1.4s"/><circle cx="1100" cy="720" r="3" style="animation-delay:-.2s"/></g>
       </svg>
-      <figure class="bingkai catatan" data-slot="cerdas-2" style="left:4%;top:60%" aria-hidden="true"><span class="foto"><img src="img/kelas-komputer.webp" alt=""></span></figure>
-      <figure class="bingkai lup" data-slot="cerdas-1" style="right:6%;top:11%" aria-hidden="true"><span class="foto"><img src="img/perpustakaan.webp" alt=""></span></figure>
+      <figure class="bingkai catatan" data-slot="cerdas-2" style="left:4%;top:60%" aria-hidden="true"><span class="foto"><img data-src="img/kelas-komputer.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai lup" data-slot="cerdas-1" style="right:6%;top:11%" aria-hidden="true"><span class="foto"><img data-src="img/perpustakaan.webp" alt="" decoding="async"></span></figure>
       <div class="benda-cerdas" id="bendaCerdas" aria-hidden="true"></div>
       <div class="isi"><p class="kata-cerdas" id="kataCerdas" aria-label="Cerdas"><span class="huruf" style="--i:0" aria-hidden="true">C</span><span class="huruf" style="--i:1" aria-hidden="true">e</span><span class="huruf" style="--i:2" aria-hidden="true">r</span><span class="huruf" style="--i:3" aria-hidden="true">d</span><span class="huruf" style="--i:4" aria-hidden="true">a</span><span class="huruf" style="--i:5" aria-hidden="true">s</span></p><br><p class="arti" data-en="Learning to understand, not just to memorise.">Belajar untuk memahami, bukan sekadar menghafal.</p></div>
     </div>
@@ -613,9 +615,9 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <span class="gumpal" style="--w:30vmax;--c:rgba(140,170,255,.45);--r:14vmax;--t:30s;animation-direction:reverse" aria-hidden="true"></span>
       <div class="pita-kreatif" aria-hidden="true"><i></i></div>
       <div id="percik" aria-hidden="true"></div>
-      <figure class="polaroid" data-slot="kreatif-1" style="left:6%;top:15%;--r:-6deg" aria-hidden="true"><span class="foto"><img src="img/tari-fls2n.webp" alt=""></span></figure>
-      <figure class="bingkai cat" data-slot="kreatif-2" style="right:7%;top:20%;--r:4deg;animation-delay:-2s" aria-hidden="true"><span class="foto"><img src="img/pentas-siswa.webp" alt=""></span></figure>
-      <figure class="bingkai prangko" data-slot="kreatif-3" style="left:13%;bottom:14%;--r:5deg;animation-delay:-3.4s" aria-hidden="true"><span class="kertas"><span class="foto"><img src="img/siswa-olahraga.webp" alt=""></span></span></figure>
+      <figure class="polaroid" data-slot="kreatif-1" style="left:6%;top:15%;--r:-6deg" aria-hidden="true"><span class="foto"><img data-src="img/tari-fls2n.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai cat" data-slot="kreatif-2" style="right:7%;top:20%;--r:4deg;animation-delay:-2s" aria-hidden="true"><span class="foto"><img data-src="img/pentas-siswa.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai prangko" data-slot="kreatif-3" style="left:13%;bottom:14%;--r:5deg;animation-delay:-3.4s" aria-hidden="true"><span class="kertas"><span class="foto"><img data-src="img/siswa-olahraga.webp" alt="" decoding="async"></span></span></figure>
       <div class="isi"><p class="kata-kreatif" aria-label="Kreatif"><span class="huruf" style="--i:0;--c:#FFC93C" aria-hidden="true">K</span><span class="huruf" style="--i:1;--c:#FF8A9A" aria-hidden="true">r</span><span class="huruf" style="--i:2;--c:#8FE3B8" aria-hidden="true">e</span><span class="huruf" style="--i:3;--c:#8FD3FF" aria-hidden="true">a</span><span class="huruf" style="--i:4;--c:#C9A8FF" aria-hidden="true">t</span><span class="huruf" style="--i:5;--c:#FFB070" aria-hidden="true">i</span><span class="huruf" style="--i:6;--c:#FFE29A" aria-hidden="true">f</span></p><p class="arti" data-en="Room to make, perform and try new things.">Ruang untuk berkarya, tampil, dan mencoba hal baru.</p></div>
     </div>
     <div class="label-nilai" aria-hidden="true"><span class="aktif">Taqwa</span><span>Cerdas</span><span>Kreatif</span></div>
@@ -1117,6 +1119,7 @@ function ukur() {
 }
 function gerakOrbit(t, p) {
   const buka = Math.min(1, p / 0.05), e = 1 - Math.pow(1 - buka, 3);
+  if (Math.abs(e - (gerakOrbit.e ?? -1)) > 0.004) { bidang.style.setProperty('--e', e.toFixed(3)); gerakOrbit.e = e; }
   $$('.planet', bidang).forEach((el, i) => {
     const r = R0 * orbitAktif[i] * e;
     const pc = 0.12 + (i + 0.5) / UNIT.length * 0.86;
@@ -1152,7 +1155,7 @@ function geometri(miring, t, aw) {
   return { n: idx.length, idx: I(idx), u: F(u), row: I(row), uA: F(uA), rowA: I(rowA), sh: F(sh), rim: F(rim), al: F(al) };
 }
 function siapkanPlanet() {
-  const muat = (src) => new Promise((ok, gagal) => { const im = new Image(); im.onload = () => ok(im); im.onerror = gagal; im.src = src; });
+  const muat = (src) => muatUlang(src);
   const ambil = (im) => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return { d: x.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }; };
   Promise.all([...TEKSTUR.map((n) => muat('img/planet-' + n + '.webp')), muat('img/planet-sd-awan.webp')]).then((ims) => {
     const awan = ambil(ims[6]);
@@ -1256,9 +1259,7 @@ function muatFajar() {
   muatFajar.sudah = true;
   $$('img[data-src]', fPanggung).forEach((im) => { im.src = im.dataset.src; });
   [awanKi, awanKa].forEach((w) => { const im = w.querySelector('.awan-gambar'); im.addEventListener('load', () => { w.classList.add('ada-gambar'); }, { once: true }); im.src = im.dataset.src; });
-  const pra = new Image();
-  pra.onload = () => { pelatSiap = true; pasangPelat(); };
-  pra.src = (innerWidth / innerHeight < 0.8 ? PELAT.tegak : PELAT.lebar).terang;
+  muatUlang((innerWidth / innerHeight < 0.8 ? PELAT.tegak : PELAT.lebar).terang).then(() => { pelatSiap = true; pasangPelat(); }).catch(() => {});
 }
 new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) muatFajar(); }, { rootMargin: '1600px 0px' }).observe(fajarS);
 function adeganFajar(t) {
@@ -1345,7 +1346,7 @@ function perbarui(t, dt) {
   const y = scrollY;
   cepat += ((Math.abs(y - yLalu) / Math.max(dt, 0.008)) - cepat) * 0.12;
   yLalu = y;
-  return 0.05 + warp + Math.min(0.7, cepat / 5000);
+  return 0.05 + warp + Math.min(tampak(hero) ? 0.7 : 0.15, cepat / 6000);
 }
 
 /* ---------- loop ---------- */
@@ -1381,8 +1382,33 @@ RM.addEventListener('change', (e) => { reduce = e.matches; pF = -1; planetDigamb
 /* ukuran halaman berubah (font, gambar, akordeon lokasi, mode tenang): hitung ulang posisi dan benang */
 let ukurUlang = 0;
 new ResizeObserver(() => { cancelAnimationFrame(ukurUlang); ukurUlang = requestAnimationFrame(() => { ukurPosisi(); bangunJejak(); }); }).observe(document.body);
-/* latar tiga nilai dimuat saat section mendekat */
-new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { nilaiS.classList.add('muat-latar'); ob.disconnect(); } }, { rootMargin: '1500px 0px' }).observe(nilaiS);
+/* gambar yang gagal karena jaringan lambat/putus dicoba ulang (maks. 3 kali), bukan dibiarkan kosong */
+function cobaUlangImg(im) {
+  if (im.dataset.ulang) return; im.dataset.ulang = '0';
+  im.addEventListener('error', () => {
+    const n = Number(im.dataset.ulang) + 1; if (n > 3) return; im.dataset.ulang = String(n);
+    const asal = (im.getAttribute('src') || '').split('?')[0]; if (!asal) return;
+    setTimeout(() => { im.src = asal + '?u=' + n; }, 1200 * n);
+  });
+}
+$$('img').forEach(cobaUlangImg);
+function muatUlang(src, kali = 4) {
+  return new Promise((ok, gagal) => {
+    let n = 0;
+    const coba = () => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { n += 1; if (n >= kali) gagal(new Error(src)); else setTimeout(coba, 1200 * n); }; im.src = src; };
+    coba();
+  });
+}
+/* latar, bingkai, dan foto tiga nilai dimuat saat section mendekat */
+const GAMBAR_NILAI = ['latar-taqwa', 'latar-cerdas', 'latar-kreatif', 'cerdas-lup', 'cerdas-catatan', 'cerdas-c', 'kreatif-c', 'kreatif-pita', 'bingkai-cat-latar'].map((n) => 'img/' + n + '.webp');
+new IntersectionObserver((es, ob) => {
+  if (!es.some((e) => e.isIntersecting)) return;
+  ob.disconnect();
+  nilaiS.classList.add('muat-latar');
+  $$('img[data-src]', nilaiS).forEach((im) => { im.src = im.dataset.src; });
+  /* bila ada latar CSS yang gagal, setelah berhasil diunduh ulang kelasnya dipasang ulang agar peramban memakainya */
+  Promise.allSettled(GAMBAR_NILAI.map((u) => muatUlang(u))).then(() => { nilaiS.classList.remove('muat-latar'); void nilaiS.offsetWidth; nilaiS.classList.add('muat-latar'); });
+}, { rootMargin: '1500px 0px' }).observe(nilaiS);
 /* planet: tekstur dimuat saat semesta mendekat */
 new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { siapkanPlanet(); ob.disconnect(); } }, { rootMargin: '1500px 0px' }).observe(unitS);
 if (document.fonts) document.fonts.ready.then(() => { ukur(); ukurPosisi(); bangunJejak(); });
