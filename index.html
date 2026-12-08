@@ -368,12 +368,16 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 
 /* ---------- lokasi ---------- */
 .titik{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.titik>li>button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;border:0;background:rgba(255,255,255,.04);color:var(--putih);font:600 20px/1.2 var(--f-judul);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(143,211,255,.12)}
+.titik>li>button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;border:0;background:rgba(255,255,255,.04);color:var(--putih);font:600 20px/1.2 var(--f-judul);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(143,211,255,.12);transition:background-color .45s ease,box-shadow .45s ease}
 .titik>li>button small{display:block;font:500 13.5px/1.4 var(--f-teks);color:var(--lembut);margin-top:4px}
-.titik>li>button i{width:14px;height:14px;border-radius:50%;flex:none;background:#9FC4FF;box-shadow:0 0 0 3px #0A1C3A,0 0 10px rgba(159,196,255,.5)}
+.titik>li>button i{width:14px;height:14px;border-radius:50%;flex:none;background:#9FC4FF;box-shadow:0 0 0 3px #0A1C3A,0 0 10px rgba(159,196,255,.5);transition:background-color .45s ease,box-shadow .45s ease}
 .titik>li>button[aria-expanded=true] i{background:#FFC93C;box-shadow:0 0 0 3px #0A1C3A,0 0 14px #FFC93C}
 .titik>li>button[aria-expanded=true]{background:rgba(143,211,255,.1);box-shadow:inset 0 0 0 1.5px rgba(214,228,247,.32)}
-.rinci{padding:16px 20px 6px}
+/* rincian lokasi: tinggi beranimasi (0fr -> 1fr), tersembunyi dari pembaca layar saat tertutup */
+.rinci{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .55s var(--ease),opacity .25s ease,visibility 0s linear .55s}
+.rinci.buka{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .55s var(--ease),opacity .4s ease .15s,visibility 0s}
+.rinci-isi{min-height:0;overflow:hidden}
+.rinci-dalam{padding:16px 20px 8px}
 .rinci p{font-size:15px;display:flex;gap:8px}
 .rinci p svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--c)}
 .rinci .aksi{margin-top:14px;gap:8px}
@@ -381,7 +385,9 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .lokasi-layar .peta{position:absolute;inset:0;background:#0A1C3A}
 .peta svg{width:100%;height:100%;display:block}
 /* denyut di titik lokasi aktif: elemen HTML terpisah agar SVG peta tidak digambar ulang tiap frame */
-.peta-sorot::after{content:"";position:absolute;left:var(--px,-99px);top:var(--py,-99px);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid #FFC93C;animation:radar 2.4s ease-out infinite;transition:left .9s var(--ease),top .9s var(--ease)}
+.peta-sorot::after{content:"";position:absolute;left:var(--px,-99px);top:var(--py,-99px);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid #FFC93C;animation:radarPin 2.4s ease-out infinite;transition:left .9s var(--ease),top .9s var(--ease),border-color .45s ease}
+.peta-sorot.pindah::after{border-color:transparent;transition:left .9s var(--ease),top .9s var(--ease),border-color .12s ease}
+@keyframes radarPin{from{transform:scale(1);opacity:.85}to{transform:scale(2.6);opacity:0}}
 @property --sx{syntax:"<length>";inherits:false;initial-value:0px}
 @property --sy{syntax:"<length>";inherits:false;initial-value:0px}
 .peta-sorot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx) var(--sy),rgba(255,201,60,.13) 0,rgba(255,201,60,0) 80px,rgba(5,11,26,0) 150px,rgba(5,11,26,.45) 470px);transition:--sx .9s var(--ease),--sy .9s var(--ease)}
@@ -401,8 +407,11 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .jl.u{stroke:#3B65A9;stroke-width:5}
 .jl-label text{dominant-baseline:central;font-family:var(--f-teks);font-weight:600;font-size:var(--fs,11px);fill:#A9BCDC;text-anchor:middle;paint-order:stroke;stroke:#0A1C3A;stroke-width:4px;stroke-linejoin:round}
 .pin circle.denyut{fill:none;stroke:#FFC93C;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:radar 2.4s ease-out infinite}
-.pin .tetes{animation:jatuh .7s var(--ease) both}
-@keyframes jatuh{from{transform:translateY(-18px);opacity:0}}
+/* pin aktif dan titik biasa ada di elemen yang sama; ganti lokasi = transisi, bukan gambar ulang */
+.pin-titik,.pin-tetes{transition:opacity .3s ease,transform .5s var(--ease)}
+.pin-tetes{opacity:0;transform:translateY(-16px) scale(.5);pointer-events:none}
+.pin.aktif .pin-tetes{opacity:1;transform:scale(1.2);pointer-events:auto;transition:opacity .3s ease .2s,transform .65s cubic-bezier(.3,1.4,.55,1) .2s}
+.pin.aktif .pin-titik{opacity:0;transform:scale(.4);pointer-events:none}
 .pin .label-pin{fill:rgba(10,28,58,.94);stroke:#FFC93C;stroke-width:1.5}
 .pin:not(.aktif):hover circle.titik-b,.pin.intip circle.titik-b{fill:#fff}
 .pin.intip text.kecil{fill:#fff}
@@ -599,7 +608,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
     </div>
     <div class="semesta-judul">
       <h2 id="judul-unit" data-en="The Alfa Centauri universe">Semesta Alfa Centauri</h2>
-      <p data-en="From daycare to senior high, plus two language schools. Keep scrolling to visit each star.">Dari daycare sampai SMA, ditambah dua lembaga kursus bahasa. Terus gulir untuk mengunjungi setiap bintang.</p>
+      <p data-en="Four connected school levels, from daycare to senior high, and two language centres for children through adults. Scroll to stop by each one.">Empat jenjang sekolah yang bersambung dari daycare hingga SMA, ditambah dua lembaga bahasa untuk anak hingga dewasa. Gulir untuk singgah di setiap unit.</p>
     </div>
     <div class="panel-unit">
       <ol class="rel" id="rel" aria-label="Pilih unit" data-en-label="Choose a school"></ol>
@@ -942,30 +951,53 @@ function aturPeta() {
   skalaPin = 1 / ppu;
   sv.style.setProperty('--fs', (11.5 / ppu).toFixed(2) + 'px');
   $('#skalaGaris').style.width = Math.round(84.2 * ppu) + 'px';
-  $$('.pin', sv).forEach((g) => g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + (skalaPin * (g.classList.contains('aktif') ? 1.2 : 1)).toFixed(3) + ')'));
+  $$('.pin', sv).forEach((g) => g.setAttribute('transform', 'translate(' + g.dataset.x + ' ' + g.dataset.y + ') scale(' + skalaPin.toFixed(3) + ')'));
   sorotPeta();
 }
 function sorotPeta() {
   const k = LOKASI[lokAktif], so = $('#petaSorot'); if (!k || !so) return;
-  so.style.setProperty('--sx', ((k.pin[0] - petaUkur.x0) * petaUkur.ppu).toFixed(1) + 'px');
-  so.style.setProperty('--sy', ((k.pin[1] - 12 - petaUkur.y0) * petaUkur.ppu).toFixed(1) + 'px');
-  so.style.setProperty('--px', ((k.pin[0] - petaUkur.x0) * petaUkur.ppu).toFixed(1) + 'px');
-  so.style.setProperty('--py', ((k.pin[1] - petaUkur.y0) * petaUkur.ppu).toFixed(1) + 'px');
+  const x = (k.pin[0] - petaUkur.x0) * petaUkur.ppu, y = (k.pin[1] - petaUkur.y0) * petaUkur.ppu - 27.6;
+  so.style.setProperty('--sx', x.toFixed(1) + 'px');
+  so.style.setProperty('--sy', y.toFixed(1) + 'px');
+  so.style.setProperty('--px', x.toFixed(1) + 'px');
+  so.style.setProperty('--py', y.toFixed(1) + 'px');
 }
 function renderLokasi() {
   $('#titik').innerHTML = LOKASI.map((k, i) =>
     '<li><button type="button" aria-expanded="' + (i === lokAktif) + '" aria-controls="rinci-' + k.id + '" data-lok="' + i + '" style="--c:' + k.c + '"><i></i><span>' + esc(tx(k.nama)) + '<small>' + esc(tx(k.unit)) + '</small></span></button>' +
-    '<div class="rinci" id="rinci-' + k.id + '" style="--c:' + k.c + '"' + (i === lokAktif ? '' : ' hidden') + '><p>' + IKON.pin + '<span>' + esc(k.alamat) + '</span></p><div class="aksi">' +
+    '<div class="rinci' + (i === lokAktif ? ' buka' : '') + '" id="rinci-' + k.id + '" style="--c:' + k.c + '"><div class="rinci-isi"><div class="rinci-dalam"><p>' + IKON.pin + '<span>' + esc(k.alamat) + '</span></p><div class="aksi">' +
     '<a class="tombol emas kecil apung" href="' + esc(arah(k.tujuan)) + '">' + IKON.arah + (lang === 'en' ? 'Directions' : 'Petunjuk arah') + '</a>' +
-    k.kontak.map((c) => tombolKontak(c, c.nama || c.label)).join('') + '</div></div></li>').join('');
+    k.kontak.map((c) => tombolKontak(c, c.nama || c.label)).join('') + '</div></div></div></div></li>').join('');
   $('#pins').innerHTML = LOKASI.map((k, i) => {
     const on = i === lokAktif;
-    const isi = on
-      ? '<g class="tetes"><path d="M0 0C-4 -9 -13 -14 -13 -23A13 13 0 1 1 13 -23C13 -14 4 -9 0 0Z" fill="#FFC93C" stroke="#0A1C3A" stroke-width="2.5"/><circle cy="-23" r="5" fill="#0A1C3A"/></g><rect class="label-pin" x="20" y="-37" width="' + Math.round(k.label.length * 8.9 + 24) + '" height="28" rx="14"/><text x="32" y="-17.5">' + esc(k.label) + '</text>'
-      : '<circle r="18" fill="transparent"/><circle class="titik-b" r="8" fill="#9FC4FF" stroke="#0A1C3A" stroke-width="3"/><text class="kecil" x="14" y="5">' + esc(k.label) + '</text>';
-    return '<g class="pin' + (on ? ' aktif' : '') + '" data-lok="' + i + '" data-x="' + k.pin[0] + '" data-y="' + k.pin[1] + '" transform="translate(' + k.pin[0] + ' ' + k.pin[1] + ') scale(' + (skalaPin * (on ? 1.2 : 1)).toFixed(3) + ')"><title>' + esc(tx(k.nama)) + '</title>' + isi + '</g>';
+    const titik = '<g class="pin-titik"><circle r="18" fill="transparent"/><circle class="titik-b" r="8" fill="#9FC4FF" stroke="#0A1C3A" stroke-width="3"/><text class="kecil" x="14" y="5">' + esc(k.label) + '</text></g>';
+    const tetes = '<g class="pin-tetes"><path d="M0 0C-4 -9 -13 -14 -13 -23A13 13 0 1 1 13 -23C13 -14 4 -9 0 0Z" fill="#FFC93C" stroke="#0A1C3A" stroke-width="2.5"/><circle cy="-23" r="5" fill="#0A1C3A"/><rect class="label-pin" x="20" y="-37" width="' + Math.round(k.label.length * 8.9 + 24) + '" height="28" rx="14"/><text x="32" y="-17.5">' + esc(k.label) + '</text></g>';
+    return '<g class="pin' + (on ? ' aktif' : '') + '" data-lok="' + i + '" data-x="' + k.pin[0] + '" data-y="' + k.pin[1] + '" transform="translate(' + k.pin[0] + ' ' + k.pin[1] + ') scale(' + skalaPin.toFixed(3) + ')"><title>' + esc(tx(k.nama)) + '</title>' + titik + tetes + '</g>';
   }).join('');
+  /* pin aktif digambar paling atas */
+  const pa = $('#pins .pin.aktif'); if (pa) $('#pins').appendChild(pa);
   sorotPeta();
+}
+/* ganti lokasi tanpa menggambar ulang: rincian membuka/menutup, pin berubah bentuk, sorotan berpindah */
+let tundaLok = 0;
+function pilihLokasi(i, dariPeta) {
+  if (i === lokAktif || !LOKASI[i]) return;
+  lokAktif = i;
+  $$('#titik [data-lok]').forEach((b) => {
+    const on = Number(b.dataset.lok) === i;
+    b.setAttribute('aria-expanded', String(on));
+    b.parentNode.querySelector('.rinci').classList.toggle('buka', on);
+  });
+  const wadahPin = $('#pins'), baru = wadahPin.querySelector('.pin[data-lok="' + i + '"]');
+  /* pindahkan ke atas dulu, hitung gaya, baru ganti kelas: transisi tetap berjalan */
+  wadahPin.appendChild(baru); getComputedStyle(baru.querySelector('.pin-tetes')).opacity;
+  $$('.pin', wadahPin).forEach((g) => g.classList.toggle('aktif', g === baru));
+  const so = $('#petaSorot');
+  so.classList.add('pindah');
+  sorotPeta();
+  clearTimeout(tundaLok);
+  tundaLok = setTimeout(() => { so.classList.remove('pindah'); ukurPosisi(); bangunJejak(); }, 650);
+  if (dariPeta) $('#titik [data-lok="' + i + '"]').focus({ preventScroll: true });
 }
 function renderStatis() {
   const m = MITRA.map((n) => '<span>' + esc(n) + '</span>').join('');
@@ -1013,7 +1045,7 @@ document.addEventListener('click', (e) => {
   const ke = e.target.closest('[data-ke]');
   if (ke) { lompatKe(Number(ke.dataset.ke)); return; }
   const kb = e.target.closest('[data-lok]');
-  if (kb) { lokAktif = Number(kb.dataset.lok); renderLokasi(); aturPeta(); $('#titik [data-lok="' + lokAktif + '"]').focus({ preventScroll: kb.closest('svg') !== null }); ukurPosisi(); bangunJejak(); }
+  if (kb) pilihLokasi(Number(kb.dataset.lok), kb.closest('svg') !== null);
   const lb = e.target.closest('[data-lang]');
   if (lb) setLang(lb.dataset.lang);
 });
