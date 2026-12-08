@@ -288,8 +288,8 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .depan{position:absolute;left:-3%;right:-3%;bottom:-4%;height:62%;z-index:2;pointer-events:none;background:center bottom/100% auto no-repeat;translate:calc(var(--mx,0) * -26px) calc(var(--my,0) * -14px)}
 .muat-latar .depan-cerdas{background-image:url(img/cerdas-depan.webp);opacity:.92}
 /* lapisan depan Kreatif: gambar dibelah dua (krayon kiri, buku sketsa kanan) agar ukurannya diatur terpisah dari lebar layar */
-.depan-kreatif{--lb:clamp(260px,min(30vw,50svh),520px)}
-.depan-kreatif::before,.depan-kreatif::after{content:"";position:absolute;bottom:54px;width:var(--lb);aspect-ratio:768/1024;background:no-repeat;background-size:200% 100%}
+.depan-kreatif{--lb:clamp(300px,min(42vw,64svh),720px)}
+.depan-kreatif::before,.depan-kreatif::after{content:"";position:absolute;bottom:-46px;width:var(--lb);aspect-ratio:768/1024;background:no-repeat;background-size:200% 100%;filter:blur(1.4px) brightness(.86)}
 .depan-kreatif::before{left:0;background-position:left bottom}
 .depan-kreatif::after{right:0;background-position:right bottom}
 .muat-latar .depan-kreatif::before,.muat-latar .depan-kreatif::after{background-image:url(img/kreatif-depan2.webp);opacity:.95}
@@ -1433,7 +1433,7 @@ function perbarui(t, dt) {
   if (tampak(nilaiS)) {
     const [n0, nh] = posisi(nilaiS), atasN = n0 - scrollY, bawahN = atasN + nh, vh = innerHeight;
     /* panjang larutan tepi: penuh saat tepi terlihat, menyusut ke 0 setelah adegan menempel */
-    const T = vh * 0.36, mt = atasN > 0 ? T : T * Math.max(0, 1 + atasN / (vh * 0.45)), sisa = bawahN - vh, mb = sisa <= 0 ? T : T * Math.max(0, 1 - sisa / (vh * 0.45));
+    const T = vh * 0.36, mt = atasN > 0 ? T : T * Math.max(0, 1 + atasN / (vh * 0.18)), sisa = bawahN - vh, mb = sisa <= 0 ? T : T * Math.max(0, 1 - sisa / (vh * 0.18));
     if (Math.abs(mt - tepiLalu[0]) > 0.5 || Math.abs(mb - tepiLalu[1]) > 0.5) {
       tepiLalu[0] = mt; tepiLalu[1] = mb;
       lekatNilai.classList.toggle('bertepi', mt > 0.5 || mb > 0.5);
