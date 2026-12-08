@@ -229,9 +229,9 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .muat-latar .taqwa{background:url(img/latar-taqwa.webp) center/cover,#06142A}
 .muat-latar .cerdas{background:url(img/latar-cerdas2.webp) center 78%/cover,#0A1830}
 @media(max-aspect-ratio:4/5){.muat-latar .cerdas{background-image:url(img/latar-cerdas2-tegak.webp);background-position:center}}
-/* Kreatif: latar diredam (tabir gelap) dan diberi butiran halus agar tidak licin seperti gambar AI */
-.muat-latar .kreatif{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E") 0 0/220px 220px,linear-gradient(rgba(16,12,40,.42),rgba(16,12,40,.42)),url(img/latar-kreatif2.webp) center 60%/cover,#2A1660;background-blend-mode:soft-light,normal,normal}
-@media(max-aspect-ratio:4/5){.muat-latar .kreatif{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),linear-gradient(rgba(16,12,40,.42),rgba(16,12,40,.42)),url(img/latar-kreatif2-tegak.webp);background-position:0 0,0 0,center}}
+/* Kreatif: lukisan kuas di kertas (ChatGPT, 8 Des 2026); tabir tipis agar setara terang Taqwa dan Cerdas */
+.muat-latar .kreatif{background:linear-gradient(rgba(16,12,40,.16),rgba(16,12,40,.16)),url(img/latar-kreatif3.webp) center/cover,#231348}
+@media(max-aspect-ratio:4/5){.muat-latar .kreatif{background-image:linear-gradient(rgba(16,12,40,.16),rgba(16,12,40,.16)),url(img/latar-kreatif3-tegak.webp);background-position:0 0,center}}
 .muat-latar .taqwa .sinar{opacity:.45}
 .muat-latar .kreatif .gumpal{opacity:.22}
 .benda{position:absolute;z-index:2;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:var(--s);height:var(--s);opacity:0;transform:translate(calc((50 - var(--x)) * 1vw),calc((52 - var(--y)) * 1svh)) scale(.15) rotate(-40deg);transition:transform 1.2s var(--ease) calc(var(--i) * 90ms + .25s),opacity .7s calc(var(--i) * 90ms + .25s);translate:calc(var(--mx,0) * var(--dz) * -9px) calc(var(--gk,0) * var(--dz) * -26px + var(--my,0) * var(--dz) * -7px)}
@@ -1480,7 +1480,7 @@ function muatUlang(src, kali = 4) {
   });
 }
 /* latar, bingkai, dan foto tiga nilai dimuat saat section mendekat */
-const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif2-tegak' : 'latar-kreatif2', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan'].map((n) => 'img/' + n + '.webp');
+const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif3-tegak' : 'latar-kreatif3', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan'].map((n) => 'img/' + n + '.webp');
 new IntersectionObserver((es, ob) => {
   if (!es.some((e) => e.isIntersecting)) return;
   ob.disconnect();
