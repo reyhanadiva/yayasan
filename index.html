@@ -74,8 +74,20 @@ p{margin:0;text-wrap:pretty}
 #jejak .simpul.nyala .inti{fill:#FFE29A;stroke:#FFF2C9}
 #jejak .simpul.nyala .pijar{opacity:1}
 @keyframes denyutKepala{50%{transform:scale(1.35);opacity:.7}}
+/* rasi bintang: penanda bagian di tepi kanan, hanya di layar lebar */
+.rasi{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:65;display:flex;flex-direction:column;gap:20px;padding:14px 8px;border-radius:999px;background:rgba(6,14,32,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:opacity .4s}
+.rasi::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;width:1px;translate:-50% 0;background:rgba(143,211,255,.25)}
+.rasi a{position:relative;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;text-decoration:none}
+.rasi a i{width:9px;height:9px;border-radius:50%;background:#0B1F3A;box-shadow:inset 0 0 0 1.5px rgba(143,211,255,.6);transition:all .4s var(--ease)}
+.rasi a.lewat i{background:rgba(143,211,255,.6);box-shadow:none}
+.rasi a[aria-current] i{width:12px;height:12px;background:#FFE29A;box-shadow:0 0 0 4px rgba(255,226,154,.18),0 0 16px 3px rgba(255,201,60,.55)}
+.rasi a span{position:absolute;right:calc(100% + 18px);top:50%;translate:6px -50%;white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(10,22,46,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#E6EEF9;font:600 13px var(--f-teks);opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
+.rasi a:hover span,.rasi a:focus-visible span{opacity:1;translate:0 -50%}
+.rasi a.kilas span{opacity:1;translate:0 -50%}
+@media(max-width:1099px){.rasi{display:none}}
 .bilah{position:fixed;left:0;top:0;width:100%;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8FD3FF,#FFE29A);display:none;pointer-events:none}
-@media(max-width:1099px){#jejak{display:none}.bilah{display:block}}
+#jejak{display:none}
+@media(max-width:1099px){.bilah{display:block}}
 main,footer.kaki{position:relative;z-index:2}
 .tidur *,.tidur *::before,.tidur *::after{animation-play-state:paused!important}
 
@@ -103,6 +115,10 @@ main,footer.kaki{position:relative;z-index:2}
 .merk{display:grid;place-items:center;width:48px;height:48px;margin-right:auto;border-radius:50%}
 .merk img{width:40px;height:36px;object-fit:contain;transition:transform .6s var(--ease)}
 .merk:hover img{transform:rotate(72deg)}
+/* cincin progres di sekeliling logo: terisi sesuai posisi scroll (--p diatur di perbaruiJejak) */
+.merk{position:relative}
+.merk::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(#8FD3FF,#FFE29A calc(var(--p,0) * 360deg),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.merk img{filter:drop-shadow(0 0 calc(var(--p,0) * 9px) rgba(255,214,110,.9))}
 .nav.kaca .merk{width:40px;height:40px}
 .nav.kaca .merk img{width:32px;height:29px}
 .tautan{display:flex;gap:4px;list-style:none;margin:0;padding:0}
@@ -271,6 +287,12 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 /* lapisan depan: benda dekat yang buram (kedalaman), bergeser paling jauh saat tetikus bergerak */
 .depan{position:absolute;left:-3%;right:-3%;bottom:-4%;height:62%;z-index:2;pointer-events:none;background:center bottom/100% auto no-repeat;translate:calc(var(--mx,0) * -26px) calc(var(--my,0) * -14px)}
 .muat-latar .depan-cerdas{background-image:url(img/cerdas-depan.webp);opacity:.92}
+/* lapisan depan Kreatif: gambar dibelah dua (krayon kiri, buku sketsa kanan) agar ukurannya diatur terpisah dari lebar layar */
+.depan-kreatif{--lb:clamp(260px,min(30vw,50svh),520px)}
+.depan-kreatif::before,.depan-kreatif::after{content:"";position:absolute;bottom:54px;width:var(--lb);aspect-ratio:768/1024;background:no-repeat;background-size:200% 100%}
+.depan-kreatif::before{left:0;background-position:left bottom}
+.depan-kreatif::after{right:0;background-position:right bottom}
+.muat-latar .depan-kreatif::before,.muat-latar .depan-kreatif::after{background-image:url(img/kreatif-depan2.webp);opacity:.95}
 @media(max-width:760px){.depan{display:none}}
 .foto{position:relative;display:block;overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s}
@@ -522,6 +544,14 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 <a class="lewati" href="#isi" data-en="Skip to content">Lewati ke konten</a>
 <div id="nebula" aria-hidden="true"></div>
 <canvas id="langit" aria-hidden="true"></canvas>
+<nav class="rasi" id="rasi" aria-label="Bagian halaman" data-en-label="Page sections">
+  <a href="#hero"><span data-en="Home">Beranda</span><i></i></a>
+  <a href="#unit"><span data-en="Schools">Unit</span><i></i></a>
+  <a href="#tentang"><span data-en="About">Tentang</span><i></i></a>
+  <a href="#peran"><span data-en="Your role">Peran Anda</span><i></i></a>
+  <a href="#lokasi"><span data-en="Locations">Lokasi</span><i></i></a>
+  <a href="#fajar"><span data-en="Join us">Bergabung</span><i></i></a>
+</nav>
 <svg id="jejak" aria-hidden="true">
   <defs>
     <linearGradient id="gJejak" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16000">
@@ -649,6 +679,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <figure class="polaroid" data-slot="kreatif-1" style="left:21%;top:6%;--r:-6deg" aria-hidden="true"><span class="foto"><img data-src="img/tari-fls2n.webp" alt="" decoding="async"></span></figure>
       <figure class="bingkai cat" data-slot="kreatif-2" style="right:6%;top:20%;--r:4deg;animation-delay:-2s" aria-hidden="true"><span class="foto"><img data-src="img/pentas-siswa.webp" alt="" decoding="async"></span></figure>
       <figure class="bingkai prangko" data-slot="kreatif-3" style="left:3.5%;top:37%;--r:5deg;animation-delay:-3.4s" aria-hidden="true"><span class="kertas"><span class="foto"><img data-src="img/siswa-olahraga.webp" alt="" decoding="async"></span></span></figure>
+      <div class="depan depan-kreatif" aria-hidden="true"></div>
       <div class="isi"><p class="kata-kreatif" aria-label="Kreatif"><span class="huruf" style="--i:0;--c:#FFC93C" aria-hidden="true">K</span><span class="huruf" style="--i:1;--c:#FF8A9A" aria-hidden="true">r</span><span class="huruf" style="--i:2;--c:#8FE3B8" aria-hidden="true">e</span><span class="huruf" style="--i:3;--c:#8FD3FF" aria-hidden="true">a</span><span class="huruf" style="--i:4;--c:#C9A8FF" aria-hidden="true">t</span><span class="huruf" style="--i:5;--c:#FFB070" aria-hidden="true">i</span><span class="huruf" style="--i:6;--c:#FFE29A" aria-hidden="true">f</span></p><p class="arti" data-en="Room to make, perform and try new things.">Ruang untuk berkarya, tampil, dan mencoba hal baru.</p></div>
     </div>
     <div class="label-nilai" role="group" aria-label="Taqwa · Cerdas · Kreatif"><button type="button" class="aktif" data-n="0" aria-pressed="true">Taqwa</button><button type="button" data-n="1" aria-pressed="false">Cerdas</button><button type="button" data-n="2" aria-pressed="false">Kreatif</button></div>
@@ -1111,7 +1142,7 @@ function gambarLangit(dt, laju, t) {
 const jejakSvg = $('#jejak'), jRel = $('#jRel'), jPendar = $('#jPendar'), jGaris = $('#jGaris'), jKepala = $('#jKepala'), jIsi = $('#jejakIsi'), jSimpul = $('#jSimpul'), bilah = $('#bilah'), fajarS = $('#fajar');
 let jPanjang = 0, jTabel = [], yJejakLalu = -1, simpulY = [], jAktif = false;
 function bangunJejak() {
-  jAktif = innerWidth >= 1100;
+  jAktif = false; /* garis jejak di kiri diganti rasi bintang (kanan) dan cincin logo */
   yJejakLalu = -1;
   if (!jAktif) { perbaruiJejak(); return; }
   const vw = innerWidth, vh = innerHeight;
@@ -1132,13 +1163,28 @@ function bangunJejak() {
   $('#gJejak').setAttribute('y2', document.documentElement.scrollHeight);
   perbaruiJejak();
 }
+const merkEl = $('.merk'), rasiA = $$('#rasi a'), rasiEl = rasiA.map((a) => $(a.getAttribute('href')));
+let rasiLalu = -1, rasiKilas = 0;
+function perbaruiRasi(y, vh) {
+  let k = 0;
+  rasiEl.forEach((el, i) => { if (el && posisi(el)[0] - y <= vh * 0.45) k = i; });
+  if (k === rasiLalu) return;
+  const awal = rasiLalu < 0;
+  rasiLalu = k;
+  rasiA.forEach((a, i) => { a.classList.toggle('lewat', i < k); if (i === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); a.classList.remove('kilas'); });
+  /* nama bagian muncul sebentar saat berpindah bagian */
+  if (!awal) { rasiA[k].classList.add('kilas'); clearTimeout(rasiKilas); rasiKilas = setTimeout(() => rasiA[k].classList.remove('kilas'), 1600); }
+}
 function perbaruiJejak() {
   const y = scrollY;
   if (y === yJejakLalu) return;
   yJejakLalu = y;
   const vh = innerHeight;
   const maks = (tinggiDok || document.documentElement.scrollHeight) - vh;
-  bilah.style.transform = 'scaleX(' + (maks > 0 ? Math.min(1, y / maks) : 0).toFixed(4) + ')';
+  const pr = maks > 0 ? Math.min(1, y / maks) : 0;
+  bilah.style.transform = 'scaleX(' + pr.toFixed(4) + ')';
+  merkEl.style.setProperty('--p', pr.toFixed(4));
+  perbaruiRasi(y, vh);
   if (!jAktif || !jTabel.length) return;
   const ujung = y + vh * (0.56 + 0.34 * Math.max(0, 1 - y / (vh * 0.8)));
   let lo = 0, hi = jTabel.length - 1;
@@ -1484,7 +1530,7 @@ function muatUlang(src, kali = 4) {
   });
 }
 /* latar, bingkai, dan foto tiga nilai dimuat saat section mendekat */
-const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif3-tegak' : 'latar-kreatif3', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan'].map((n) => 'img/' + n + '.webp');
+const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif3-tegak' : 'latar-kreatif3', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan', 'kreatif-depan2'].map((n) => 'img/' + n + '.webp');
 new IntersectionObserver((es, ob) => {
   if (!es.some((e) => e.isIntersecting)) return;
   ob.disconnect();
