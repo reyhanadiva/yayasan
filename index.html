@@ -282,17 +282,13 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 /* bingkai bersama */
 .bingkai{position:absolute;margin:0;z-index:2;translate:calc(var(--mx,0) * -14px) calc(var(--my,0) * -10px)}
 /* bingkai Cerdas menerima cahaya adegan: genangan cahaya biru di belakangnya */
-.lup::before,.catatan::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,175,255,.24),rgba(110,175,255,0));z-index:-1}
+.lup::before,.catatan::before,.papan::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,175,255,.24),rgba(110,175,255,0));z-index:-1}
 /* tepi adegan Cerdas sedikit berkabut sehingga benda di pinggir larut ke langit */
 /* lapisan depan: benda dekat yang buram (kedalaman), bergeser paling jauh saat tetikus bergerak */
 .depan{position:absolute;left:-3%;right:-3%;bottom:-4%;height:62%;z-index:2;pointer-events:none;background:center bottom/100% auto no-repeat;translate:calc(var(--mx,0) * -26px) calc(var(--my,0) * -14px)}
 .muat-latar .depan-cerdas{background-image:url(img/cerdas-depan.webp);opacity:.92}
-/* lapisan depan Kreatif: gambar dibelah dua (krayon kiri, buku sketsa kanan) agar ukurannya diatur terpisah dari lebar layar */
-.depan-kreatif{--lb:clamp(300px,min(42vw,64svh),720px)}
-.depan-kreatif::before,.depan-kreatif::after{content:"";position:absolute;bottom:-46px;width:var(--lb);aspect-ratio:768/1024;background:no-repeat;background-size:200% 100%;filter:blur(1.4px) brightness(.86)}
-.depan-kreatif::before{left:0;background-position:left bottom}
-.depan-kreatif::after{right:0;background-position:right bottom}
-.muat-latar .depan-kreatif::before,.muat-latar .depan-kreatif::after{background-image:url(img/kreatif-depan2.webp);opacity:.95}
+/* lapisan depan Kreatif (ChatGPT, 8 Des 2026): buku sketsa terbuka dan buku bertumpuk, rendah dan dekat kamera seperti Cerdas */
+.muat-latar .depan-kreatif{background-image:url(img/kreatif-depan3.webp);opacity:.96}
 @media(max-width:760px){.depan{display:none}}
 .foto{position:relative;display:block;overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s}
@@ -309,6 +305,12 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 /* Cerdas 2: foto cetak ditempel di buku catatan */
 .catatan{width:clamp(200px,min(27vw,44svh),410px);aspect-ratio:392/372;background:center/100% 100% no-repeat;animation:apung 9s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(0 18px 26px rgba(2,10,26,.5))}
 .muat-latar .catatan{background-image:url(img/cerdas-catatan.webp)}
+/* papan jepit (ChatGPT, 8 Des 2026): foto terselip di bawah penjepit; penjepit dipotong jadi lapisan terpisah di atas foto */
+.papan{width:clamp(180px,min(21vw,33svh),320px);aspect-ratio:1;background:center/100% 100% no-repeat;animation:apung 8.5s ease-in-out infinite;animation-delay:-1.5s;filter:drop-shadow(0 18px 26px rgba(2,10,26,.5))}
+.muat-latar .papan{background-image:url(img/cerdas-papan.webp)}
+.papan .foto{position:absolute;left:24.5%;top:15%;width:55%;aspect-ratio:4/3;border:4px solid #FBF7EE;box-shadow:0 6px 12px rgba(30,20,40,.35);transform:rotate(5deg)}
+.papan .jepit{position:absolute;left:33.49%;top:0;width:41.87%;height:22.73%;z-index:1;background:center/100% 100% no-repeat}
+.muat-latar .papan .jepit{background-image:url(img/cerdas-papan-jepit.webp)}
 /* foto lebih lebar dari halaman buku: seperti foto yang ditempel */
 .catatan .foto{position:absolute;left:13%;top:20%;width:76%;aspect-ratio:4/3;border:5px solid #FBF7EE;box-shadow:0 6px 12px rgba(30,20,40,.35);transform:rotate(-7deg);overflow:visible}
 .catatan .foto::before{content:"";position:absolute;left:36%;top:-14px;width:30%;height:20px;background:rgba(255,232,170,.7);transform:rotate(3deg);z-index:1}
@@ -347,7 +349,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 @keyframes goyang{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r)*-1))}}
 .percik{position:absolute;width:14px;height:14px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:percik var(--t) ease-in-out infinite;animation-delay:var(--d)}
 @keyframes percik{0%,100%{transform:translateY(0) rotate(0) scale(.6);opacity:.4}50%{transform:translateY(-24px) rotate(180deg) scale(1.1);opacity:1}}
-@media(max-width:760px){.lengkung.kecil,.bingkai.prangko,.benda-c.lebar{display:none}.lengkung{width:140px;top:11%!important}.lengkung:not(.kanan){left:6%!important}.lengkung.kanan{right:6%!important;top:15%!important}.lup{top:13%!important;right:-12%!important;width:250px}.catatan{left:2%!important;top:17%!important;width:175px}.polaroid{left:5%!important;top:15%!important;width:148px}.cat{top:16%!important;right:5%!important;width:165px}.benda-c{--s:58px!important;left:calc(var(--xm,var(--x)) * 1%);top:calc(var(--ym,var(--y)) * 1%)}}
+@media(max-width:760px){.lengkung.kecil,.bingkai.prangko,.bingkai.papan,.benda-c.lebar{display:none}.lengkung{width:140px;top:11%!important}.lengkung:not(.kanan){left:6%!important}.lengkung.kanan{right:6%!important;top:15%!important}.lup{top:13%!important;right:-12%!important;width:250px}.catatan{left:2%!important;top:17%!important;width:175px}.polaroid{left:5%!important;top:15%!important;width:148px}.cat{top:16%!important;right:5%!important;width:165px}.benda-c{--s:58px!important;left:calc(var(--xm,var(--x)) * 1%);top:calc(var(--ym,var(--y)) * 1%)}}
 
 /* ---------- section biasa ---------- */
 .band{padding-block:clamp(72px,10vw,140px)}
@@ -652,8 +654,8 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <div class="sinar" aria-hidden="true"></div>
       <img class="khatam" data-src="img/khatam.webp" alt="" aria-hidden="true" decoding="async">
       <div id="butir" aria-hidden="true"></div>
-      <!-- Usulan isi slot (diputuskan Yayasan): taqwa-1 SMA/SMP (munaqosyah, tahfidz) · taqwa-2 LCDU · taqwa-3 belum ditentukan · cerdas-1 SD (sains) · cerdas-2 English Now · kreatif-1 Daycare/TK · kreatif-2 SMP · kreatif-3 SMA. -->
-      <!-- Slot foto: Taqwa 3, Cerdas 2, Kreatif 3. Tiap slot boleh berisi 1–3 <img> di dalam .foto; bila lebih dari satu, foto berganti tiap 6 detik. -->
+      <!-- Usulan isi slot (diputuskan Yayasan): taqwa-1 SMA/SMP (munaqosyah, tahfidz) · taqwa-2 LCDU · taqwa-3 belum ditentukan · cerdas-1 SD (sains) · cerdas-2 English Now · cerdas-3 belum ditentukan · kreatif-1 Daycare/TK · kreatif-2 SMP · kreatif-3 SMA. -->
+      <!-- Slot foto: Taqwa 3, Cerdas 3, Kreatif 3. Tiap slot boleh berisi 1–3 <img> di dalam .foto; bila lebih dari satu, foto berganti tiap 6 detik. -->
       <figure class="lengkung" data-slot="taqwa-1" style="left:7%;top:22%" aria-hidden="true"><span class="foto"><img data-src="img/munaqosyah.webp" alt="" decoding="async"></span></figure>
       <figure class="lengkung kanan" data-slot="taqwa-2" style="right:5.5%;top:40%;animation-delay:-3s" aria-hidden="true"><span class="foto"><img data-src="img/siswa-membaca.webp" alt="" decoding="async"></span></figure>
       <!-- taqwa-3: foto sementara (kegiatan di koridor), menunggu foto kegiatan ibadah dari Yayasan -->
@@ -665,6 +667,8 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
         <g><circle cx="120" cy="160" r="4"/><circle cx="300" cy="90" r="5" style="animation-delay:-.5s"/><circle cx="430" cy="220" r="4" style="animation-delay:-1s"/><circle cx="250" cy="330" r="3" style="animation-delay:-1.5s"/><circle cx="880" cy="120" r="5" style="animation-delay:-.3s"/><circle cx="1060" cy="200" r="4" style="animation-delay:-1.2s"/><circle cx="980" cy="360" r="3" style="animation-delay:-2s"/><circle cx="820" cy="300" r="4" style="animation-delay:-.8s"/><circle cx="180" cy="620" r="4" style="animation-delay:-1.7s"/><circle cx="340" cy="700" r="3"/><circle cx="470" cy="600" r="5" style="animation-delay:-2.2s"/><circle cx="860" cy="640" r="4" style="animation-delay:-.9s"/><circle cx="1040" cy="590" r="5" style="animation-delay:-1.4s"/><circle cx="1100" cy="720" r="3" style="animation-delay:-.2s"/></g>
       </svg>
       <figure class="bingkai catatan" data-slot="cerdas-2" style="left:3%;top:8%" aria-hidden="true"><span class="foto"><img data-src="img/kelas-komputer.webp" alt="" decoding="async"></span></figure>
+      <!-- cerdas-3: foto sementara (siswa membaca, juga dipakai di taqwa-2), menunggu foto dari Yayasan -->
+      <figure class="bingkai papan" data-slot="cerdas-3" style="left:4%;top:50%" aria-hidden="true"><span class="foto"><img data-src="img/siswa-membaca.webp" alt="" decoding="async"></span><i class="jepit"></i></figure>
       <figure class="bingkai lup" data-slot="cerdas-1" style="right:-7%;top:7%" aria-hidden="true"><span class="foto"><img data-src="img/perpustakaan.webp" alt="" decoding="async"></span></figure>
       <div class="benda-cerdas" id="bendaCerdas" aria-hidden="true"></div>
       <div class="depan depan-cerdas" aria-hidden="true"></div>
@@ -1530,7 +1534,7 @@ function muatUlang(src, kali = 4) {
   });
 }
 /* latar, bingkai, dan foto tiga nilai dimuat saat section mendekat */
-const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif3-tegak' : 'latar-kreatif3', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan', 'kreatif-depan2'].map((n) => 'img/' + n + '.webp');
+const GAMBAR_NILAI = ['latar-taqwa', innerWidth / innerHeight < 0.8 ? 'latar-cerdas2-tegak' : 'latar-cerdas2', innerWidth / innerHeight < 0.8 ? 'latar-kreatif3-tegak' : 'latar-kreatif3', 'cerdas-lup', 'cerdas-catatan', 'cerdas-depan', 'kreatif-depan3', 'cerdas-papan', 'cerdas-papan-jepit'].map((n) => 'img/' + n + '.webp');
 new IntersectionObserver((es, ob) => {
   if (!es.some((e) => e.isIntersecting)) return;
   ob.disconnect();

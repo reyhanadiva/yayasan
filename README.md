@@ -43,7 +43,7 @@ Lalu buka `http://localhost:8000`. Versi Inggris: `http://localhost:8000/?lang=e
 
 ## Panduan foto nilai (Taqwa · Cerdas · Kreatif)
 
-Ada 8 slot tetap. Tiap slot bisa berisi **1–3 foto**; jika lebih dari satu, foto berganti tiap 6 detik saat nilainya tampil. Pembagian unit di bawah masih usulan dan diputuskan Yayasan.
+Ada 9 slot tetap. Tiap slot bisa berisi **1–3 foto**; jika lebih dari satu, foto berganti tiap 6 detik saat nilainya tampil. Pembagian unit di bawah masih usulan dan diputuskan Yayasan.
 
 | Slot (`data-slot`) | Bingkai | Rasio foto | Usulan isi |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Ada 8 slot tetap. Tiap slot bisa berisi **1–3 foto**; jika lebih dari satu, fo
 | `taqwa-3` | kubah kecil kanan atas | 3:4 tegak | Belum ditentukan (sementara: foto kegiatan di koridor) |
 | `cerdas-1` | kaca pembesar | 1:1, objek di tengah | SD: eksperimen sains |
 | `cerdas-2` | buku catatan | 4:3 mendatar | English Now |
+| `cerdas-3` | papan jepit | 4:3 mendatar | Belum ditentukan (sementara: foto siswa membaca) |
 | `kreatif-1` | polaroid | 1:1 | Daycare/TK |
 | `kreatif-2` | kertas sobek berselotip | 4:3 mendatar | SMP |
 | `kreatif-3` | prangko | 4:5 tegak | SMA |
