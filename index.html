@@ -253,8 +253,9 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .kata-taqwa{font:600 clamp(92px,18vw,260px)/.9 var(--f-judul);letter-spacing:-.04em;color:#FFF6DB;text-shadow:0 0 50px rgba(242,178,0,.45),0 6px 40px rgba(5,11,26,.8)}
 .taqwa.aktif .huruf{animation:hurufNaik 1.1s var(--ease) both;animation-delay:calc(var(--i)*110ms)}
 @keyframes hurufNaik{from{opacity:0;transform:translateY(.35em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.lengkung{position:absolute;margin:0;width:clamp(100px,min(13vw,22svh),190px);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 0 0 2px rgba(242,178,0,.55),0 0 0 8px rgba(242,178,0,.10),0 30px 60px -20px #000;animation:apung 7s ease-in-out infinite}
+.lengkung{position:absolute;margin:0;width:clamp(110px,min(14vw,25svh),220px);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 0 0 2px rgba(242,178,0,.55),0 0 0 8px rgba(242,178,0,.10),0 30px 60px -20px #000;animation:apung 7s ease-in-out infinite}
 .lengkung .foto{width:100%;height:100%}
+.lengkung.kecil{width:clamp(90px,min(11.2vw,20svh),176px)}
 /* Cerdas: jaringan rasi */
 .cerdas{background:radial-gradient(60% 55% at 50% 50%,rgba(0,146,220,.24),transparent 70%),#03142B}
 .jaring{position:absolute;inset:0;width:100%;height:100%}
@@ -276,17 +277,18 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .foto img+img{position:absolute;inset:0}
 .foto.putar img:not(.on){opacity:0}
 /* Cerdas 1: foto dilihat lewat kaca pembesar (lensa berlubang, foto di baliknya sedikit membesar pelan) */
-.lup{width:clamp(190px,min(25vw,40svh),380px);aspect-ratio:389/358;animation:apung 8s ease-in-out infinite}
-.lup::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat;filter:drop-shadow(0 18px 26px rgba(2,10,26,.55))}
+.lup{width:clamp(230px,min(36vw,54svh),540px);aspect-ratio:389/358;animation:apung 8s ease-in-out infinite}
+.lup::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat;filter:drop-shadow(0 18px 26px rgba(2,10,26,.55));transform:scaleX(-1)}
 .muat-latar .lup::after{background-image:url(img/cerdas-lup.webp)}
-.lup .foto{position:absolute;left:40.34%;top:4.1%;width:56.86%;height:52.5%;border-radius:50%;transform:rotate(-10.4deg)}
+.lup .foto{position:absolute;left:2.8%;top:4.1%;width:56.86%;height:52.5%;border-radius:50%;transform:rotate(10.4deg)}
 .lup .foto img{animation:dekat 11s ease-in-out infinite alternate}
 .lup .foto::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(55% 42% at 34% 26%,rgba(255,255,255,.38),transparent 70%),radial-gradient(circle,transparent 58%,rgba(8,24,56,.4))}
 @keyframes dekat{from{transform:scale(1.04)}to{transform:scale(1.2)}}
 /* Cerdas 2: foto cetak ditempel di buku catatan */
-.catatan{width:clamp(180px,min(21vw,35svh),320px);aspect-ratio:392/372;background:center/100% 100% no-repeat;animation:apung 9s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(0 18px 26px rgba(2,10,26,.5))}
+.catatan{width:clamp(200px,min(27vw,44svh),410px);aspect-ratio:392/372;background:center/100% 100% no-repeat;animation:apung 9s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(0 18px 26px rgba(2,10,26,.5))}
 .muat-latar .catatan{background-image:url(img/cerdas-catatan.webp)}
-.catatan .foto{position:absolute;left:23%;top:25%;width:58%;aspect-ratio:4/3;border:5px solid #FBF7EE;box-shadow:0 6px 12px rgba(30,20,40,.35);transform:rotate(-7deg);overflow:visible}
+/* foto lebih lebar dari halaman buku: seperti foto yang ditempel */
+.catatan .foto{position:absolute;left:13%;top:20%;width:76%;aspect-ratio:4/3;border:5px solid #FBF7EE;box-shadow:0 6px 12px rgba(30,20,40,.35);transform:rotate(-7deg);overflow:visible}
 .catatan .foto::before{content:"";position:absolute;left:36%;top:-14px;width:30%;height:20px;background:rgba(255,232,170,.7);transform:rotate(3deg);z-index:1}
 /* benda klasik Cerdas (sprite 3x2): melayang tenang, muncul saat Cerdas aktif */
 .benda-c{position:absolute;translate:calc(var(--mx,0) * var(--dz) * -9px) calc(var(--my,0) * var(--dz) * -7px);left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:var(--s);height:var(--s);opacity:0;transform:translateY(34px) scale(.9);transition:transform 1.1s var(--ease) calc(var(--i) * 120ms + .2s),opacity .8s calc(var(--i) * 120ms + .2s)}
@@ -303,17 +305,17 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .kata-kreatif{font:italic 600 clamp(88px,17vw,250px)/.9 var(--f-judul);letter-spacing:-.04em}
 .kata-kreatif .huruf{color:var(--c);animation:lompat 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.28s);text-shadow:0 6px 30px rgba(22,10,44,.9)}
 @keyframes lompat{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-.09em) rotate(-5deg)}60%{transform:translateY(.03em) rotate(3deg)}}
-.polaroid{position:absolute;margin:0;width:clamp(100px,min(12vw,19svh),170px);padding:8px 8px 26px;background:#FFFDF6;border-radius:6px;box-shadow:0 24px 50px -16px #000;animation:goyang 5s ease-in-out infinite;transform-origin:50% -20px}
+.polaroid{position:absolute;margin:0;width:clamp(130px,min(17vw,28svh),250px);padding:8px 8px 26px;background:#FFFDF6;border-radius:6px;box-shadow:0 24px 50px -16px #000;animation:goyang 5s ease-in-out infinite;transform-origin:50% -20px}
 .polaroid{z-index:2;translate:calc(var(--mx,0) * -12px) calc(var(--my,0) * -9px)}
 .polaroid .foto{aspect-ratio:1;border-radius:2px}
 .polaroid::before{content:"";position:absolute;left:50%;top:-11px;width:48%;height:22px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(-45deg,rgba(255,138,154,.82) 0 7px,rgba(255,196,204,.82) 7px 14px);box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:1}
 /* Kreatif 2: foto ditempel di atas kertas sobek dengan selotip (dibuat dengan kode, bukan gambar) */
-.cat{width:clamp(130px,min(16vw,25svh),232px);aspect-ratio:4/3;transform:rotate(var(--r))}
+.cat{width:clamp(170px,min(23vw,35svh),340px);aspect-ratio:4/3;transform:rotate(var(--r))}
 .cat::before{content:"";position:absolute;left:-9%;top:-11%;width:118%;height:122%;transform:rotate(-3deg);z-index:-1;background:#EFE6D2;clip-path:polygon(0.0% 0.8%,3.8% 0.4%,7.7% 1.7%,11.5% 0.2%,15.4% 1.4%,19.2% 1.0%,23.1% 0.2%,26.9% 1.3%,30.8% 0.1%,34.6% 1.1%,38.5% 0.2%,42.3% 0.2%,46.2% 1.1%,50.0% 2.1%,53.8% 0.3%,57.7% 0.6%,61.5% 1.6%,65.4% 2.5%,69.2% 1.5%,73.1% 1.0%,76.9% 2.5%,80.8% 0.1%,84.6% 2.2%,88.5% 0.8%,92.3% 0.4%,96.2% 0.3%,99.3% 0.0%,98.2% 5.0%,99.6% 10.0%,98.7% 15.0%,98.6% 20.0%,99.2% 25.0%,98.8% 30.0%,99.9% 35.0%,99.9% 40.0%,99.5% 45.0%,98.5% 50.0%,99.1% 55.0%,99.3% 60.0%,98.7% 65.0%,99.0% 70.0%,99.3% 75.0%,98.3% 80.0%,98.5% 85.0%,99.5% 90.0%,98.7% 95.0%,100.0% 98.6%,96.2% 97.7%,92.3% 98.1%,88.5% 99.3%,84.6% 97.5%,80.8% 99.7%,76.9% 98.9%,73.1% 98.0%,69.2% 99.6%,65.4% 98.7%,61.5% 99.9%,57.7% 98.3%,53.8% 98.0%,50.0% 98.5%,46.2% 97.7%,42.3% 99.2%,38.5% 98.2%,34.6% 98.5%,30.8% 98.5%,26.9% 98.8%,23.1% 97.8%,19.2% 97.5%,15.4% 98.8%,11.5% 98.3%,7.7% 99.8%,3.8% 98.2%,1.4% 100.0%,2.2% 95.0%,1.8% 90.0%,0.6% 85.0%,0.8% 80.0%,1.5% 75.0%,0.0% 70.0%,1.0% 65.0%,0.4% 60.0%,0.3% 55.0%,0.1% 50.0%,1.7% 45.0%,0.3% 40.0%,0.5% 35.0%,0.9% 30.0%,1.9% 25.0%,0.2% 20.0%,1.0% 15.0%,1.2% 10.0%,1.9% 5.0%)}
 .cat::after{content:"";position:absolute;left:50%;top:-13%;width:38%;height:16%;translate:-50% 0;rotate:-5deg;z-index:2;background:repeating-linear-gradient(90deg,rgba(143,227,184,.85) 0 10px,rgba(143,227,184,.66) 10px 20px);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,0 96%,3% 50%)}
 .cat .foto{width:100%;height:100%;filter:drop-shadow(0 10px 16px rgba(22,10,44,.45))}
 /* Kreatif 3: prangko bergerigi dengan cap pos bergelombang */
-.prangko{width:clamp(110px,min(13vw,20svh),186px);filter:drop-shadow(0 18px 22px rgba(10,4,30,.5));animation:goyang 5.5s ease-in-out infinite;transform-origin:50% 50%}
+.prangko{width:clamp(130px,min(17vw,27svh),250px);filter:drop-shadow(0 18px 22px rgba(10,4,30,.5));animation:goyang 5.5s ease-in-out infinite;transform-origin:50% 50%}
 .prangko .kertas{display:block;padding:11px;background:#FFFDF6;-webkit-mask:radial-gradient(circle,transparent 4px,#000 4.6px) -6px -6px/12px 12px round,linear-gradient(#000 0 0) content-box;mask:radial-gradient(circle,transparent 4px,#000 4.6px) -6px -6px/12px 12px round,linear-gradient(#000 0 0) content-box}
 .prangko .foto{aspect-ratio:4/5}
 .prangko::after{content:"";position:absolute;right:-14%;top:-5%;width:58%;height:36%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 70'%3E%3Cg fill='none' stroke='%231c1430' stroke-width='3.4' stroke-linecap='round' opacity='.62'%3E%3Ccircle cx='30' cy='35' r='24'/%3E%3Cpath d='M58 18q8-6 16 0t16 0t16 0M58 35q8-6 16 0t16 0t16 0M58 52q8-6 16 0t16 0t16 0'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg);pointer-events:none}
@@ -323,7 +325,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 @keyframes goyang{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r)*-1))}}
 .percik{position:absolute;width:14px;height:14px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:percik var(--t) ease-in-out infinite;animation-delay:var(--d)}
 @keyframes percik{0%,100%{transform:translateY(0) rotate(0) scale(.6);opacity:.4}50%{transform:translateY(-24px) rotate(180deg) scale(1.1);opacity:1}}
-@media(max-width:760px){.lengkung.kanan,.bingkai.catatan,.bingkai.prangko,.benda-c.lebar{display:none}.lengkung,.lup{top:11%!important}.polaroid{left:5%!important;top:15%!important}.cat{top:16%!important}.lup{width:200px}.cat{width:132px}.benda-c{--s:58px!important;left:calc(var(--xm,var(--x)) * 1%);top:calc(var(--ym,var(--y)) * 1%)}}
+@media(max-width:760px){.lengkung.kecil,.bingkai.prangko,.benda-c.lebar{display:none}.lengkung{width:140px;top:11%!important}.lengkung:not(.kanan){left:6%!important}.lengkung.kanan{right:6%!important;top:15%!important}.lup{top:13%!important;right:-12%!important;width:250px}.catatan{left:2%!important;top:17%!important;width:175px}.polaroid{left:5%!important;top:15%!important;width:148px}.cat{top:16%!important;right:5%!important;width:165px}.benda-c{--s:58px!important;left:calc(var(--xm,var(--x)) * 1%);top:calc(var(--ym,var(--y)) * 1%)}}
 
 /* ---------- section biasa ---------- */
 .band{padding-block:clamp(72px,10vw,140px)}
@@ -620,18 +622,20 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <div class="sinar" aria-hidden="true"></div>
       <img class="khatam" data-src="img/khatam.webp" alt="" aria-hidden="true" decoding="async">
       <div id="butir" aria-hidden="true"></div>
-      <!-- Usulan isi slot (diputuskan Yayasan): taqwa-1 SMA/SMP (munaqosyah, tahfidz) · taqwa-2 LCDU · cerdas-1 SD (sains) · cerdas-2 English Now · kreatif-1 Daycare/TK · kreatif-2 SMP · kreatif-3 SMA. -->
-      <!-- Slot foto: Taqwa 2, Cerdas 2, Kreatif 3. Tiap slot boleh berisi 1–3 <img> di dalam .foto; bila lebih dari satu, foto berganti tiap 6 detik. -->
-      <figure class="lengkung" data-slot="taqwa-1" style="left:7%;top:24%" aria-hidden="true"><span class="foto"><img data-src="img/munaqosyah.webp" alt="" decoding="async"></span></figure>
-      <figure class="lengkung kanan" data-slot="taqwa-2" style="right:7%;top:40%;animation-delay:-3s" aria-hidden="true"><span class="foto"><img data-src="img/siswa-membaca.webp" alt="" decoding="async"></span></figure>
+      <!-- Usulan isi slot (diputuskan Yayasan): taqwa-1 SMA/SMP (munaqosyah, tahfidz) · taqwa-2 LCDU · taqwa-3 belum ditentukan · cerdas-1 SD (sains) · cerdas-2 English Now · kreatif-1 Daycare/TK · kreatif-2 SMP · kreatif-3 SMA. -->
+      <!-- Slot foto: Taqwa 3, Cerdas 2, Kreatif 3. Tiap slot boleh berisi 1–3 <img> di dalam .foto; bila lebih dari satu, foto berganti tiap 6 detik. -->
+      <figure class="lengkung" data-slot="taqwa-1" style="left:7%;top:22%" aria-hidden="true"><span class="foto"><img data-src="img/munaqosyah.webp" alt="" decoding="async"></span></figure>
+      <figure class="lengkung kanan" data-slot="taqwa-2" style="right:5.5%;top:40%;animation-delay:-3s" aria-hidden="true"><span class="foto"><img data-src="img/siswa-membaca.webp" alt="" decoding="async"></span></figure>
+      <!-- taqwa-3: foto sementara (kegiatan di koridor), menunggu foto kegiatan ibadah dari Yayasan -->
+      <figure class="lengkung kecil" data-slot="taqwa-3" style="right:19%;top:9%;animation-delay:-5s" aria-hidden="true"><span class="foto"><img data-src="img/kegiatan-koridor.webp" alt="" decoding="async"></span></figure>
       <div class="isi"><p class="kata-taqwa" aria-label="Taqwa"><span class="huruf" style="--i:0" aria-hidden="true">T</span><span class="huruf" style="--i:1" aria-hidden="true">a</span><span class="huruf" style="--i:2" aria-hidden="true">q</span><span class="huruf" style="--i:3" aria-hidden="true">w</span><span class="huruf" style="--i:4" aria-hidden="true">a</span></p><p class="arti" data-en="Manners and worship come before knowledge.">Adab dan ibadah menjadi dasar sebelum ilmu.</p></div>
     </div>
     <div class="layar cerdas" data-n="1">
       <svg class="jaring" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g><circle cx="120" cy="160" r="4"/><circle cx="300" cy="90" r="5" style="animation-delay:-.5s"/><circle cx="430" cy="220" r="4" style="animation-delay:-1s"/><circle cx="250" cy="330" r="3" style="animation-delay:-1.5s"/><circle cx="880" cy="120" r="5" style="animation-delay:-.3s"/><circle cx="1060" cy="200" r="4" style="animation-delay:-1.2s"/><circle cx="980" cy="360" r="3" style="animation-delay:-2s"/><circle cx="820" cy="300" r="4" style="animation-delay:-.8s"/><circle cx="180" cy="620" r="4" style="animation-delay:-1.7s"/><circle cx="340" cy="700" r="3"/><circle cx="470" cy="600" r="5" style="animation-delay:-2.2s"/><circle cx="860" cy="640" r="4" style="animation-delay:-.9s"/><circle cx="1040" cy="590" r="5" style="animation-delay:-1.4s"/><circle cx="1100" cy="720" r="3" style="animation-delay:-.2s"/></g>
       </svg>
-      <figure class="bingkai catatan" data-slot="cerdas-2" style="left:4%;top:9%" aria-hidden="true"><span class="foto"><img data-src="img/kelas-komputer.webp" alt="" decoding="async"></span></figure>
-      <figure class="bingkai lup" data-slot="cerdas-1" style="right:4%;top:8%" aria-hidden="true"><span class="foto"><img data-src="img/perpustakaan.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai catatan" data-slot="cerdas-2" style="left:3%;top:8%" aria-hidden="true"><span class="foto"><img data-src="img/kelas-komputer.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai lup" data-slot="cerdas-1" style="right:-7%;top:7%" aria-hidden="true"><span class="foto"><img data-src="img/perpustakaan.webp" alt="" decoding="async"></span></figure>
       <div class="benda-cerdas" id="bendaCerdas" aria-hidden="true"></div>
       <div class="depan depan-cerdas" aria-hidden="true"></div>
       <div class="isi"><p class="kata-cerdas" id="kataCerdas" aria-label="Cerdas"><span class="huruf" style="--i:0" aria-hidden="true">C</span><span class="huruf" style="--i:1" aria-hidden="true">e</span><span class="huruf" style="--i:2" aria-hidden="true">r</span><span class="huruf" style="--i:3" aria-hidden="true">d</span><span class="huruf" style="--i:4" aria-hidden="true">a</span><span class="huruf" style="--i:5" aria-hidden="true">s</span></p><br><p class="arti" data-en="Learning to understand, not just to memorise.">Belajar untuk memahami, bukan sekadar menghafal.</p></div>
@@ -642,9 +646,9 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <span class="gumpal" style="--w:34vmax;--c:rgba(120,220,170,.45);--r:20vmax;--t:40s" aria-hidden="true"></span>
       <span class="gumpal" style="--w:30vmax;--c:rgba(140,170,255,.45);--r:14vmax;--t:30s;animation-direction:reverse" aria-hidden="true"></span>
       <div id="percik" aria-hidden="true"></div>
-      <figure class="polaroid" data-slot="kreatif-1" style="left:21%;top:7%;--r:-6deg" aria-hidden="true"><span class="foto"><img data-src="img/tari-fls2n.webp" alt="" decoding="async"></span></figure>
-      <figure class="bingkai cat" data-slot="kreatif-2" style="right:7%;top:27%;--r:4deg;animation-delay:-2s" aria-hidden="true"><span class="foto"><img data-src="img/pentas-siswa.webp" alt="" decoding="async"></span></figure>
-      <figure class="bingkai prangko" data-slot="kreatif-3" style="left:4%;top:34%;--r:5deg;animation-delay:-3.4s" aria-hidden="true"><span class="kertas"><span class="foto"><img data-src="img/siswa-olahraga.webp" alt="" decoding="async"></span></span></figure>
+      <figure class="polaroid" data-slot="kreatif-1" style="left:21%;top:6%;--r:-6deg" aria-hidden="true"><span class="foto"><img data-src="img/tari-fls2n.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai cat" data-slot="kreatif-2" style="right:6%;top:20%;--r:4deg;animation-delay:-2s" aria-hidden="true"><span class="foto"><img data-src="img/pentas-siswa.webp" alt="" decoding="async"></span></figure>
+      <figure class="bingkai prangko" data-slot="kreatif-3" style="left:3.5%;top:37%;--r:5deg;animation-delay:-3.4s" aria-hidden="true"><span class="kertas"><span class="foto"><img data-src="img/siswa-olahraga.webp" alt="" decoding="async"></span></span></figure>
       <div class="isi"><p class="kata-kreatif" aria-label="Kreatif"><span class="huruf" style="--i:0;--c:#FFC93C" aria-hidden="true">K</span><span class="huruf" style="--i:1;--c:#FF8A9A" aria-hidden="true">r</span><span class="huruf" style="--i:2;--c:#8FE3B8" aria-hidden="true">e</span><span class="huruf" style="--i:3;--c:#8FD3FF" aria-hidden="true">a</span><span class="huruf" style="--i:4;--c:#C9A8FF" aria-hidden="true">t</span><span class="huruf" style="--i:5;--c:#FFB070" aria-hidden="true">i</span><span class="huruf" style="--i:6;--c:#FFE29A" aria-hidden="true">f</span></p><p class="arti" data-en="Room to make, perform and try new things.">Ruang untuk berkarya, tampil, dan mencoba hal baru.</p></div>
     </div>
     <div class="label-nilai" role="group" aria-label="Taqwa · Cerdas · Kreatif"><button type="button" class="aktif" data-n="0" aria-pressed="true">Taqwa</button><button type="button" data-n="1" aria-pressed="false">Cerdas</button><button type="button" data-n="2" aria-pressed="false">Kreatif</button></div>
