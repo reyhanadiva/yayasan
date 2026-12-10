@@ -33,7 +33,7 @@ Lalu buka `http://localhost:8000`. Versi Inggris: `http://localhost:8000/?lang=e
 
 ## Daftar periksa sebelum rilis
 
-- [ ] `og:url` dan `og:image` di `<head>` diganti URL absolut (domain final).
+- [ ] `og:url` dan `og:image` di `<head>` saat ini menunjuk ke `yayasan-eight.vercel.app` (agar pratinjau tautan prototipe muncul); ganti ke domain final saat rilis.
 - [ ] Hapus "(prototipe)" dari `<title>`.
 - [ ] Kalimat arti Taqwa, Cerdas, dan Kreatif dari Yayasan (sekarang teks contoh).
 - [ ] WhatsApp, email, dan Instagram resmi Yayasan (sekarang "menyusul").

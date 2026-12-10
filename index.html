@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#050B1A">
 <link rel="icon" href="img/logo-yayasan.png" type="image/png">
 <link rel="apple-touch-icon" href="img/logo-yayasan.png">
-<!-- Open Graph: saat rilis, ganti og:url dan og:image dengan URL absolut -->
+<!-- Open Graph: URL absolut wajib agar pratinjau WhatsApp/LinkedIn muncul. Saat pindah ke domain resmi, ganti kedua URL di bawah. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Yayasan Taqwa Cerdas Kreatif">
 <meta property="og:title" content="Yayasan Taqwa Cerdas Kreatif · To be the finest school in the world">
 <meta property="og:description" content="Daycare &amp; Preschool, SD, SMP, SMA Alfa Centauri, English Now, dan LCDU di Bandung.">
-<meta property="og:url" content="https://alfacentauri.sch.id/yayasan/">
-<meta property="og:image" content="img/og-yayasan.jpg">
+<meta property="og:url" content="https://yayasan-eight.vercel.app/">
+<meta property="og:image" content="https://yayasan-eight.vercel.app/img/og-yayasan.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
 {"@type":"ElementarySchool","name":"SD Alfa Centauri","url":"https://sdalfacentauri.sch.id/","telephone":"+62227305453","address":{"@type":"PostalAddress","streetAddress":"Jl. Terate No. 10","addressLocality":"Bandung","addressCountry":"ID"}},
 {"@type":"MiddleSchool","name":"SMP Alfa Centauri","url":"https://smpalfacentauri.sch.id/","telephone":"+62227310894","address":{"@type":"PostalAddress","streetAddress":"Jl. Palasari No. 9","addressLocality":"Bandung","addressCountry":"ID"}},
 {"@type":"HighSchool","name":"SMA Alfa Centauri","url":"https://smaalfacentauri.sch.id/","telephone":"+62227273924","address":{"@type":"PostalAddress","streetAddress":"Jl. Diponegoro No. 48","addressLocality":"Bandung","addressCountry":"ID"}},
-{"@type":"EducationalOrganization","name":"English Now","url":"http://englishnow.co.id/","address":{"@type":"PostalAddress","streetAddress":"Jl. Terate No. 12","addressLocality":"Bandung","addressCountry":"ID"}},
+{"@type":"EducationalOrganization","name":"English Now","url":"https://englishnow.co.id/","address":{"@type":"PostalAddress","streetAddress":"Jl. Terate No. 12","addressLocality":"Bandung","addressCountry":"ID"}},
 {"@type":"EducationalOrganization","name":"LCDU (Language Course for Da'wah dan Ummah)","url":"https://lcdu.org/"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,7 @@ main,footer.kaki{position:relative;z-index:2}
 .bahasa button{font:700 13px/1 var(--f-teks);color:var(--putih);background:none;border:0;border-radius:999px;padding:9px 11px;min-height:36px;cursor:pointer}
 .bahasa button[aria-pressed=true]{background:var(--putih);color:var(--navy)}
 /* layar sentuh: semua tombol dan tautan penting minimal 44 px */
-@media(pointer:coarse){.label-nilai button{min-height:44px;padding:12px 18px}.nilai-kaki a{display:inline-flex;align-items:center;min-height:44px}.bahasa button{min-height:44px;min-width:44px}footer.kaki ul{gap:0}footer.kaki ul li a{padding:12px 0;display:inline-block;min-width:44px}}
+@media(pointer:coarse){.label-nilai button{min-height:44px;padding:12px 18px}.nilai-kaki a{display:inline-flex;align-items:center;min-height:44px}.bahasa button{min-height:44px;min-width:44px}footer.kaki ul{gap:0}footer.kaki ul li a{padding:12px 0;display:inline-flex;min-width:44px}}
 .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--putih);cursor:pointer}
 .panel-hp{position:absolute;left:12px;right:12px;top:calc(100% + 6px);padding:10px;border-radius:22px;background:rgba(10,24,50,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -20px #000}
 .panel-hp a{display:block;padding:14px;color:var(--putih);text-decoration:none;font-weight:600;border-radius:12px}
@@ -188,15 +188,19 @@ html.lenis{scroll-behavior:auto!important}
 @keyframes denyut2{50%{transform:scale(1.15);opacity:.8}}
 .planet{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .planet button{position:absolute;left:-70px;top:-44px;width:140px;height:112px;border:0;padding:0;border-radius:24px;background:none;cursor:pointer;transform-origin:70px 44px;transition:transform .5s var(--ease)}
-.planet .cahaya{position:absolute;left:14px;top:-12px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 62%,transparent) 0,color-mix(in srgb,var(--c) 22%,transparent) 34%,transparent 58%);opacity:.55;transition:opacity .5s}
-.planet .inti{position:absolute;left:46px;top:20px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,color-mix(in srgb,var(--c) 40%,#000))}
+.planet .cahaya{position:absolute;left:14px;top:-12px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 58%);background:radial-gradient(circle,color-mix(in srgb,var(--c) 62%,transparent) 0,color-mix(in srgb,var(--c) 22%,transparent) 34%,transparent 58%);opacity:.55;transition:opacity .5s}
+.planet .inti{position:absolute;left:46px;top:20px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,#0B1530);background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,color-mix(in srgb,var(--c) 40%,#000))}
 .planet .bola{position:absolute;left:46px;top:20px;width:48px;height:48px;border-radius:50%;opacity:0;transition:opacity .8s}
 .planet .bola.siap{opacity:1}
 .planet button:has(.bola.siap) .inti{opacity:0;transition:opacity .8s .8s}
 .planet .cincin-b,.planet .cincin-d{position:absolute;left:20px;top:35px;width:100px;height:18px;background:url(img/planet-cincin.webp) center/100% 100% no-repeat;pointer-events:none}
 .planet .cincin-b{clip-path:inset(0 0 52% 0)}
 .planet .cincin-d{clip-path:inset(48% 0 0 0)}
-.planet .nama{opacity:clamp(0,calc((var(--e,1) - .75) * 4),1);position:absolute;left:50%;top:80px;transform:translateX(-50%);font:700 13px/1 var(--f-teks);color:var(--putih);white-space:nowrap;text-shadow:0 1px 2px #050B1A,0 0 10px #050B1A,0 0 18px rgba(5,11,26,.9);transition:opacity .4s}
+.label-lapis{position:absolute;inset:0;z-index:3000;pointer-events:none}
+.label-orbit{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.label-orbit>span{position:absolute;left:0;top:0;transition:scale .5s var(--ease)}
+.label-orbit.aktif>span{scale:1.4}
+.label-orbit b{opacity:clamp(0,calc((var(--e,1) - .75) * 4),1);position:absolute;left:0;top:36px;transform:translateX(-50%);font:700 13px/1 var(--f-teks);color:var(--putih);white-space:nowrap;text-shadow:0 1px 2px #050B1A,0 0 10px #050B1A,0 0 18px rgba(5,11,26,.9);transition:opacity .4s}
 .planet.aktif button{transform:scale(1.4)}
 .planet.aktif .cahaya{opacity:1}
 .semesta-judul{position:absolute;left:0;right:0;top:clamp(84px,12svh,120px);z-index:2;text-align:center;padding-inline:20px;transition:transform .7s var(--ease),opacity .5s;transform-origin:50% 0;text-shadow:0 2px 24px rgba(5,11,26,.9)}
@@ -206,7 +210,11 @@ html.lenis{scroll-behavior:auto!important}
 .ada-aktif.judul-hilang .semesta-judul{opacity:0}
 .ada-aktif .semesta-judul p{opacity:0}
 @media(max-height:500px){.ada-aktif .semesta-judul{opacity:0}}
-@media(max-height:560px){.ada-aktif .planet .nama{opacity:0}}
+/* HP miring: orbit di kiri, kartu di kanan (Q_SAMPING di script harus sama) */
+@media(max-height:500px) and (min-aspect-ratio:3/2) and (pointer:coarse){#semesta .bidang{left:26%}#semesta .panel-unit{left:auto;right:16px;bottom:auto;top:50%;width:min(470px,calc(50% - 24px));transform:translateY(-50%)}#semesta .kartu{grid-template-columns:52px minmax(0,1fr);padding:14px;gap:4px 12px;align-items:start}#semesta .logo-ubin{width:52px;height:52px;border-radius:14px}#semesta .logo-ubin img{max-width:40px;max-height:36px}#semesta .kartu .aksi{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;margin-top:6px}#semesta .kartu .sub{font-size:13px}#semesta .rel{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}#semesta .rel button{white-space:nowrap}}
+@media(max-width:900px) and (max-height:620px) and (orientation:portrait){.panel-unit .kartu .lok{display:none}}
+@media(max-height:380px) and (min-aspect-ratio:3/2) and (pointer:coarse){#semesta .kartu .lok{display:none}}
+@media(max-height:560px){.ada-aktif .label-orbit b{opacity:0}}
 .ada-aktif .panel-unit,.panel-unit:focus-within{opacity:1;translate:0 0}
 .panel-unit{position:absolute;left:50%;bottom:clamp(18px,4svh,40px);z-index:2;width:min(900px,calc(100% - 32px));transform:translateX(-50%);opacity:0;translate:0 28px;transition:opacity .6s,translate .8s var(--ease);display:flex;flex-direction:column;align-items:center;gap:12px}
 .kartu-wadah{position:relative;width:100%}
@@ -214,7 +222,7 @@ html.lenis{scroll-behavior:auto!important}
 .kartu{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:6px 24px;padding:20px 24px;border-radius:28px;background:rgba(9,22,46,.62);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 30px 60px -30px #000;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,rgba(255,255,255,.1)),0 30px 60px -30px #000;margin-bottom:12px}
 .js .kartu{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
 .js .kartu.aktif{opacity:1;transform:none;pointer-events:auto}
-.logo-ubin{width:84px;height:84px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),0 12px 30px -10px var(--c)}
+.logo-ubin{width:84px;height:84px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 12px 30px -10px var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),0 12px 30px -10px var(--c)}
 .logo-ubin img{max-width:64px;max-height:58px;object-fit:contain}
 .kartu .teks{display:flex;flex-direction:column;gap:3px}
 .kartu .alis{font-weight:600;font-size:13px;color:var(--c)}
@@ -228,7 +236,7 @@ html.lenis{scroll-behavior:auto!important}
 .rel button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:0;background:rgba(5,11,26,.55);color:var(--lembut);font:600 13px/1 var(--f-teks);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .rel button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .rel button[aria-current=true]{background:rgba(255,255,255,.16);color:var(--putih)}
-@media(max-width:900px){.bidang{top:36%}.planet button{scale:.8}.js .kartu-wadah{min-height:230px}.kartu{grid-template-columns:60px minmax(0,1fr);padding:16px;gap:4px 14px;align-items:start}.logo-ubin{width:60px;height:60px;border-radius:16px}.logo-ubin img{max-width:46px;max-height:42px}.kartu .aksi{grid-column:1/-1;flex-direction:row;margin-top:8px}.kartu .sub{font-size:14px}.rel{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:2px 2px 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.rel::-webkit-scrollbar{display:none}.rel button{white-space:nowrap}.ada-aktif .planet .nama{opacity:0}.planet .nama{font-size:12px}}
+@media(max-width:900px){.bidang{top:36%}.planet button{scale:.8}.js .kartu-wadah{min-height:230px}.kartu{grid-template-columns:60px minmax(0,1fr);padding:16px;gap:4px 14px;align-items:start}.logo-ubin{width:60px;height:60px;border-radius:16px}.logo-ubin img{max-width:46px;max-height:42px}.kartu .aksi{grid-column:1/-1;flex-direction:row;margin-top:8px}.kartu .sub{font-size:14px}.rel{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:2px 2px 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.rel::-webkit-scrollbar{display:none}.rel button{white-space:nowrap}.ada-aktif .label-orbit b{opacity:0}.label-orbit b{font-size:12px}.label-orbit>span{scale:.8}.label-orbit.aktif>span{scale:1.12}}
 
 /* ---------- Taqwa · Cerdas · Kreatif: tiga gaya ---------- */
 .layar{position:absolute;inset:0;display:grid;place-items:center;text-align:center;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
@@ -379,14 +387,14 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .peran{list-style:none;margin:0 auto;padding:0;max-width:1040px;border-top:1px solid rgba(143,211,255,.16)}
 .peran li{border-bottom:1px solid rgba(143,211,255,.16)}
 .peran a{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:20px;padding:26px 12px;text-decoration:none;color:var(--putih);overflow:hidden}
-.peran a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.peran a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.08),transparent 70%);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .peran a:hover::before,.peran a:focus-visible::before{transform:scaleX(1)}
 .peran b{position:relative;display:block;font:500 clamp(30px,3.8vw,54px)/1.05 var(--f-judul);letter-spacing:-.025em}
 .peran small{position:relative;display:block;margin-top:6px;font-size:16px;color:var(--lembut)}
 .peran .panah{position:relative;font-size:28px;color:var(--c);transition:transform .4s var(--ease)}
 .peran a:hover .panah{transform:translateX(8px)}
 .mini{position:relative;width:64px;height:64px;justify-self:center}
-.mini .bola{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,color-mix(in srgb,var(--c) 40%,#000));box-shadow:0 0 24px 4px color-mix(in srgb,var(--c) 55%,transparent)}
+.mini .bola{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,#0B1530);box-shadow:0 0 24px 4px rgba(255,255,255,.12);background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,color-mix(in srgb,var(--c) 40%,#000));box-shadow:0 0 24px 4px color-mix(in srgb,var(--c) 55%,transparent)}
 .mini .lintas{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);animation:putarPenuh var(--t) linear infinite}
 .mini .lintas::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
 @media(max-width:600px){.peran a{grid-template-columns:56px minmax(0,1fr) auto;gap:14px;padding:20px 4px}.mini{width:48px;height:48px}.mini .bola{inset:12px}}
@@ -559,13 +567,14 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .identitas .logo-kaki{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 19px/1.25 var(--f-judul)}
 .identitas .logo-kaki img{width:44px}
 .identitas .tag{margin-top:12px;font:italic 500 18px/1.4 var(--f-judul);color:var(--langit)}
-.identitas-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.tombol.sosial{gap:8px}
+
 .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:22px 0 30px;border-top:1px solid rgba(143,211,255,.12);font-size:14px;color:var(--lembut)}
 @media(max-width:960px){.kaki-grid{grid-template-columns:1fr 1fr}.kaki .identitas,.kaki .kunjungi{grid-column:1/-1}.kaki .identitas{order:-1}.kaki .kunjungi{order:2}}
 @media(max-width:520px){.kaki-grid{gap:30px 20px}.kaki-grid>nav:last-child{grid-column:1/-1}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.kata{opacity:1;transform:none;filter:none}.butir,.debu{display:none}.js .fajar{height:auto}}
+/* HP tegak yang pendek (iPhone SE di Safari): bingkai foto nilai diperkecil agar kata besar tidak menutupinya */
+@media(max-width:760px) and (max-height:620px){.lengkung{width:110px;top:8%!important}.lengkung.kanan{top:11%!important}.lup{width:200px;top:8%!important}.catatan{width:140px;top:11%!important}.cat{width:132px;top:10%!important}}
 </style>
 </head>
 <body>
@@ -856,7 +865,6 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <div class="identitas">
         <a class="logo-kaki" href="#hero"><img src="img/logo-yayasan-putih.png" alt=""><span>Yayasan Taqwa<br>Cerdas Kreatif</span></a>
         <p class="tag" lang="en">To be the finest school in the world.</p>
-        <div class="identitas-aksi"><a class="tombol emas kecil" href="https://alfacentauri.sch.id/yayasan/info_ppdb.php" data-en="Admissions →">Info SPMB →</a><a class="tombol garis kecil sosial" href="https://www.linkedin.com/company/yayasan-taqwa-cerdas-kreatif/" aria-label="LinkedIn Yayasan Taqwa Cerdas Kreatif"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a></div>
       </div>
       <nav aria-label="Jelajahi" data-en-label="Explore">
         <h3 data-en="Explore">Jelajahi</h3>
@@ -937,7 +945,7 @@ const UNIT = [
     alis: { id: 'Kursus bahasa Inggris · anak sampai dewasa', en: 'English course · children to adults' },
     sub: { id: 'Kelas reguler, business class, kelas privat, dan persiapan IELTS.', en: 'Regular classes, business class, private lessons and IELTS preparation.' },
     lok: 'Jl. Terate No. 12, Batununggal, Bandung',
-    situs: 'http://englishnow.co.id/', kontak: { jenis: 'wa', nomor: '6282126292501', tampil: '0821-2629-2501' } },
+    situs: 'https://englishnow.co.id/', kontak: { jenis: 'wa', nomor: '6282126292501', tampil: '0821-2629-2501' } },
   { id: 'lcdu', pendek: 'LCDU', c: '#8CC152', logo: 'img/logo-lcdu.png', nama: 'LCDU',
     alis: { id: 'Kursus bahasa online · usia 16+', en: 'Online language course · ages 16+' },
     sub: { id: 'Bahasa Arab dan Inggris untuk dakwah dan umat, dengan beasiswa dari Yayasan.', en: "Arabic and English for da'wah and the ummah, on a foundation scholarship." },
@@ -965,7 +973,7 @@ const JARINGAN = [
   ['SD Alfa Centauri', 'https://sdalfacentauri.sch.id/'],
   ['SMP Alfa Centauri', 'https://smpalfacentauri.sch.id/'],
   ['SMA Alfa Centauri', 'https://smaalfacentauri.sch.id/'],
-  ['English Now', 'http://englishnow.co.id/'],
+  ['English Now', 'https://englishnow.co.id/'],
   ["LCDU (Language Course for Da'wah dan Ummah)", 'https://lcdu.org/']
 ];
 
@@ -991,7 +999,8 @@ function renderUnit() {
   relEl.innerHTML = UNIT.map((u, i) => '<li><button type="button" data-ke="' + i + '" aria-controls="kartu-' + i + '" style="--c:' + u.c + '"><i></i>' + esc(u.pendek) + '</button></li>').join('');
   if (!benda.querySelector('.planet')) {
     bidang.insertAdjacentHTML('beforeend', '<div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin putus"></div>');
-    benda.insertAdjacentHTML('beforeend', UNIT.map((u, i) => '<div class="planet" data-p="' + i + '" style="--c:' + u.c + '"><button type="button" tabindex="-1" data-ke="' + i + '" aria-label="' + esc(u.nama) + '"><span class="cahaya"></span><span class="inti"></span>' + (u.id === 'smp' ? '<span class="cincin-b"></span>' : '') + '<canvas class="bola" width="128" height="128"></canvas>' + (u.id === 'smp' ? '<span class="cincin-d"></span>' : '') + '<span class="nama" aria-hidden="true">' + esc(u.pendek) + '</span></button></div>').join(''));
+    benda.insertAdjacentHTML('beforeend', UNIT.map((u, i) => '<div class="planet" data-p="' + i + '" style="--c:' + u.c + '"><button type="button" tabindex="-1" data-ke="' + i + '" aria-label="' + esc(u.nama) + '"><span class="cahaya"></span><span class="inti"></span>' + (u.id === 'smp' ? '<span class="cincin-b"></span>' : '') + '<canvas class="bola" width="128" height="128"></canvas>' + (u.id === 'smp' ? '<span class="cincin-d"></span>' : '') + '</button></div>').join('') +
+      '<div class="label-lapis" aria-hidden="true">' + UNIT.map((u, i) => '<div class="label-orbit" data-p="' + i + '"><span><b>' + esc(u.pendek) + '</b></span></div>').join('') + '</div>');
   }
   setAktif(aktif, true);
   ukurKartu();
@@ -1098,6 +1107,8 @@ function setLang(l) {
   lang = l;
   simpanan.set('bahasa', l);
   document.documentElement.lang = l;
+  if (setLang.judul === undefined) setLang.judul = document.title;
+  document.title = l === 'en' ? setLang.judul.replace('(prototipe)', '(prototype)') : setLang.judul;
   $$('[data-en]').forEach((el) => { if (el._id === undefined) el._id = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.en : el._id; });
   $$('[data-en-label]').forEach((el) => { if (el._lb === undefined) el._lb = el.getAttribute('aria-label'); el.setAttribute('aria-label', l === 'en' ? el.dataset.enLabel : el._lb); });
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
@@ -1110,7 +1121,7 @@ function setAktif(i, paksa) {
   if (i === aktif && !paksa) return;
   aktif = i;
   $$('.kartu', wadah).forEach((k) => { const on = Number(k.dataset.k) === i; k.classList.toggle('aktif', on); k.inert = !on; });
-  $$('.planet', benda).forEach((p) => p.classList.toggle('aktif', Number(p.dataset.p) === i));
+  $$('.planet, .label-orbit', benda).forEach((p) => p.classList.toggle('aktif', Number(p.dataset.p) === i));
   $$('button', relEl).forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.ke) === i)));
   semesta.classList.toggle('ada-aktif', i >= 0);
   /* deret chip bisa digeser di HP: chip aktif dibawa ke tengah agar tidak terpotong */
@@ -1257,6 +1268,7 @@ function perbaruiJejak() {
 
 /* ---------- orbit unit ---------- */
 let R0 = 200, R0dasar = 200, lebarAwan = 900;
+const Q_SAMPING = '(max-height:500px) and (min-aspect-ratio:3/2) and (pointer:coarse)';
 const ORBIT = [0.3, 0.44, 0.58, 0.72, 0.86, 1], ORBIT_HP = [0.38, 0.5, 0.62, 0.75, 0.88, 1];
 let orbitAktif = ORBIT;
 function ukurKartu() {
@@ -1269,7 +1281,8 @@ function ukurKartu() {
 function ukur() {
   ukurKartu();
   DPR = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-  R0 = R0dasar = Math.min(innerWidth * (innerWidth < 900 ? 0.43 : 0.42), innerHeight * (innerWidth < 900 ? 0.32 : 0.44));
+  R0 = R0dasar = matchMedia(Q_SAMPING).matches ? Math.min(innerWidth * 0.2, innerHeight * 0.45)
+    : Math.min(innerWidth * (innerWidth < 900 ? 0.43 : 0.42), innerHeight * (innerWidth < 900 ? 0.32 : 0.44));
   lebarAwan = awanKi.offsetWidth;
   aturPeta();
   if (typeof pasangPelat === 'function') { kP = fPanggung.offsetWidth / 1440 || 1; fPanggung.style.setProperty('--k', kP.toFixed(4)); }
@@ -1288,7 +1301,8 @@ function ukurOrbit() {
   bidang.style.top = ''; semesta.style.removeProperty('--judul-y'); semesta.classList.remove('judul-hilang');
   const oy = orbitEl.clientHeight / 2, by0 = bidang.offsetTop;
   const panel = $('.panel-unit', semesta), jd = $('.semesta-judul', semesta), h2 = $('h2', jd);
-  const bawah = panel.offsetTop + relEl.offsetTop - 8;
+  /* kartu di samping (HP miring): batas bawah = tepi layar, bukan baris chip */
+  const bawah = matchMedia(Q_SAMPING).matches ? orbitEl.clientHeight - 12 : panel.offsetTop + relEl.offsetTop - 8;
   const tinggiJudul = (h2.offsetTop + h2.offsetHeight) * 0.46;
   const pad = 24 * 1.4 * (innerWidth <= 900 ? 0.8 : 1) + 4;
   const ekstrem = (by, R) => {
@@ -1325,6 +1339,7 @@ function gerakOrbit(t, p) {
   if (!geoOrbit) ukurOrbit();
   const G = geoOrbit, buka = Math.min(1, p / 0.05), e = 1 - Math.pow(1 - buka, 3);
   if (Math.abs(e - (gerakOrbit.e ?? -1)) > 0.004) { benda.style.setProperty('--e', e.toFixed(3)); gerakOrbit.e = e; }
+  const label = $$('.label-orbit', benda);
   $$('.planet', benda).forEach((el, i) => {
     const r = R0 * orbitAktif[i] * e;
     const pc = 0.12 + (i + 0.5) / UNIT.length * 0.86;
@@ -1332,6 +1347,7 @@ function gerakOrbit(t, p) {
     const X = Math.cos(a) * r, Y = Math.sin(a) * r, z = Y * SIN_O, k = PERSPEKTIF / (PERSPEKTIF - z);
     const sx = G.ox + (G.bx + X - G.ox) * k, sy = G.oy + (G.by + Y * KOS_O - G.oy) * k;
     el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) scale(' + (e * k).toFixed(3) + ')';
+    if (label[i]) label[i].style.transform = el.style.transform;
     const zi = String(1000 + Math.round(z));
     if (el.style.zIndex !== zi) el.style.zIndex = zi;
   });
