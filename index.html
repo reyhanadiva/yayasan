@@ -181,26 +181,30 @@ html.lenis{scroll-behavior:auto!important}
 .cincin{position:absolute;border-radius:50%;border:1px solid var(--garis);transform:translate(-50%,-50%)}
 .cincin.putus{border-style:dashed;border-color:rgba(242,178,0,.22);animation:putar 90s linear infinite}
 @keyframes putar{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.pusat{position:absolute;left:0;top:0;width:0;height:0;transform:rotateX(-64deg)}
+.benda-orbit{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.benda-orbit button{pointer-events:auto}
+.pusat{position:absolute;left:0;top:0;width:0;height:0;z-index:1000}
 .pusat span{position:absolute;left:-80px;top:-80px;width:160px;height:160px;background:url(img/bintang-a-lembut.webp) center/contain no-repeat;animation:denyut2 4s ease-in-out infinite}
 .pusat img{position:absolute;left:-19px;top:-18px;width:38px;opacity:.9}
 @keyframes denyut2{50%{transform:scale(1.15);opacity:.8}}
-.planet{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.planet{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
 .planet button{position:absolute;left:-70px;top:-44px;width:140px;height:112px;border:0;padding:0;border-radius:24px;background:none;cursor:pointer;transform-origin:70px 44px;transition:transform .5s var(--ease)}
 .planet .cahaya{position:absolute;left:14px;top:-12px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 62%,transparent) 0,color-mix(in srgb,var(--c) 22%,transparent) 34%,transparent 58%);opacity:.55;transition:opacity .5s}
 .planet .inti{position:absolute;left:46px;top:20px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,color-mix(in srgb,var(--c) 40%,#000))}
 .planet .bola{position:absolute;left:46px;top:20px;width:48px;height:48px;border-radius:50%;opacity:0;transition:opacity .8s}
 .planet .bola.siap{opacity:1}
+.planet button:has(.bola.siap) .inti{opacity:0;transition:opacity .8s .8s}
 .planet .cincin-b,.planet .cincin-d{position:absolute;left:20px;top:35px;width:100px;height:18px;background:url(img/planet-cincin.webp) center/100% 100% no-repeat;pointer-events:none}
 .planet .cincin-b{clip-path:inset(0 0 52% 0)}
 .planet .cincin-d{clip-path:inset(48% 0 0 0)}
 .planet .nama{opacity:clamp(0,calc((var(--e,1) - .75) * 4),1);position:absolute;left:50%;top:80px;transform:translateX(-50%);font:700 13px/1 var(--f-teks);color:var(--putih);white-space:nowrap;text-shadow:0 1px 2px #050B1A,0 0 10px #050B1A,0 0 18px rgba(5,11,26,.9);transition:opacity .4s}
 .planet.aktif button{transform:scale(1.4)}
 .planet.aktif .cahaya{opacity:1}
-.semesta-judul{position:absolute;left:0;right:0;top:clamp(84px,12svh,120px);z-index:2;text-align:center;padding-inline:20px;transition:transform .7s var(--ease);transform-origin:50% 0;text-shadow:0 2px 24px rgba(5,11,26,.9)}
+.semesta-judul{position:absolute;left:0;right:0;top:clamp(84px,12svh,120px);z-index:2;text-align:center;padding-inline:20px;transition:transform .7s var(--ease),opacity .5s;transform-origin:50% 0;text-shadow:0 2px 24px rgba(5,11,26,.9)}
 .semesta-judul h2{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.035em}
 .semesta-judul p{margin:14px auto 0;max-width:46ch;font-size:clamp(16px,1.4vw,19px);color:var(--putih);transition:opacity .5s}
-.ada-aktif .semesta-judul{transform:translateY(-18px) scale(.46)}
+.ada-aktif .semesta-judul{transform:translateY(var(--judul-y,-18px)) scale(.46)}
+.ada-aktif.judul-hilang .semesta-judul{opacity:0}
 .ada-aktif .semesta-judul p{opacity:0}
 @media(max-height:500px){.ada-aktif .semesta-judul{opacity:0}}
 @media(max-height:560px){.ada-aktif .planet .nama{opacity:0}}
@@ -397,8 +401,10 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .mitra::before,.mitra::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(143,211,255,.16) 25%,rgba(143,211,255,.16) 75%,transparent)}
 .mitra::before{top:0}.mitra::after{bottom:0}
 .mitra h2{font:600 15px/1.4 var(--f-teks);color:var(--lembut);letter-spacing:0;text-align:center;margin-bottom:24px}
-.mitra .jalur span{font:600 clamp(26px,3.4vw,44px)/1.2 var(--f-judul);color:rgba(214,222,234,.55);white-space:nowrap}
-.mitra .jalur span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(143,211,255,.55)}
+.mitra .jalur img{display:block;flex:none;height:calc(var(--h) * 1px);width:auto;opacity:.7;transition:opacity .3s}
+.mitra .jalur img:hover{opacity:1}
+@media(max-width:760px){.mitra .jalur img{height:calc(var(--h) * .8px)}}
+
 
 /* ---------- lokasi ---------- */
 .titik{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -509,7 +515,10 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 @keyframes terbangH{0%{transform:translate(-58%,40%);opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translate(-20%,-190%);opacity:0}}
 .brg-h{position:absolute;aspect-ratio:121.375/150;background:url(img/fajar-burung2.webp) 0 0/800% 100% no-repeat;animation:kepakH .75s steps(7,jump-none) infinite,ayunH 2.8s ease-in-out infinite}
 @keyframes ayunH{50%{translate:0 -18%}}
-@media(max-aspect-ratio:4/5){.kawanan-h{top:58%}}
+/* layar tegak: panggung jauh lebih lebar dari layar, jalur desktop (sisi kiri) terpotong.
+   Kawanan melintasi seluruh layar di atas lembah, di bawah tombol, naik ke kanan. */
+@media(max-aspect-ratio:4/5){.kawanan-h{top:78%;height:8%;animation-name:terbangHP;animation-duration:15s;animation-delay:-5s}}
+@keyframes terbangHP{0%{transform:translate(calc(-50vw - 3%),0);opacity:0}9%{opacity:1}86%{opacity:1}100%{transform:translate(calc(50vw + 14%),-110%);opacity:0}}
 @keyframes kepakH{to{background-position:85.714% 0}}
 .awan-gambar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0;opacity:0;transition:opacity .8s;animation:awanApung 16s ease-in-out infinite alternate}
 .f-awan.kanan .awan-gambar{scale:-1 1;animation-duration:19s;animation-direction:alternate-reverse}
@@ -648,7 +657,8 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 <section class="adegan" id="unit" aria-labelledby="judul-unit">
   <div class="lekat" id="semesta">
     <div class="orbit" id="orbit">
-      <div class="bidang" id="bidang">
+      <div class="bidang" id="bidang"></div>
+      <div class="benda-orbit" id="bendaOrbit">
         <div class="pusat" aria-hidden="true"><span></span><img src="img/logo-yayasan-putih.png" alt=""></div>
       </div>
     </div>
@@ -827,7 +837,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       </div>
       <div class="f-teks" id="fTeks">
         <h2 id="judul-penutup" data-en="Ready to become an <em>Alcentaurian?</em>">Siap menjadi <em>Alcentaurian?</em></h2>
-        <p data-en="Choose your child's level, then ask the school's admin about dates and requirements.">Pilih jenjang ananda, lalu tanyakan jadwal dan syarat pendaftaran langsung ke admin unit.</p>
+        <p data-en="Join a family that grows together in faith, knowledge and creativity.">Bergabunglah dengan keluarga yang tumbuh bersama dalam iman, ilmu, dan karya.</p>
         <div class="aksi">
           <a class="tombol emas apung" href="https://alfacentauri.sch.id/yayasan/info_ppdb.php" data-en="Admissions for every level">Info SPMB semua jenjang</a>
           <a class="tombol garis apung" href="#lokasi" data-en="Contact a school">Hubungi unit</a>
@@ -948,7 +958,8 @@ const LOKASI = [
     kontak: [ { jenis: 'tel', label: 'SMP', nomor: '+62227310894' } ] }
 ];
 
-const MITRA = ['Microsoft 365', 'Canvas', 'Zoom', 'Nearpod', 'Genially', 'BookWidgets', 'Adobe Express', 'Figma', 'Claude', 'ElevenLabs', 'Zapier', 'Fireflies'];
+/* [nama, berkas img/mitra-*.webp, rasio lebar:tinggi]; logo putih transparan dari Bapak (10 Des 2026) */
+const MITRA = [['ElevenLabs', 'elevenlabs', 7.73], ['Notion', 'notion', 0.97], ['Zapier', 'zapier', 3.71], ['Claude', 'claude', 4.08], ['Canvas', 'canvas', 1.14], ['Genially', 'genially', 3.24], ['Fireflies.ai', 'fireflies', 4.19], ['Zoom', 'zoom', 3.9], ['Figma', 'figma', 0.68], ['Adobe Express', 'adobe-express', 4.57], ['BookWidgets', 'bookwidgets', 4.47]];
 const JARINGAN = [
   ['Daycare & Preschool Alfa Centauri', 'https://alfacentauri.sch.id/tk/'],
   ['SD Alfa Centauri', 'https://sdalfacentauri.sch.id/'],
@@ -959,7 +970,7 @@ const JARINGAN = [
 ];
 
 /* ---------- render ---------- */
-const wadah = $('#kartuWadah'), relEl = $('#rel'), bidang = $('#bidang'), semesta = $('#semesta');
+const wadah = $('#kartuWadah'), relEl = $('#rel'), bidang = $('#bidang'), benda = $('#bendaOrbit'), orbitEl = $('#orbit'), semesta = $('#semesta');
 let aktif = -1, lokAktif = 0;
 function tombolKontak(k, nama) {
   if (k.jenis === 'wa') return '<a class="tombol garis kecil apung" href="' + esc(wa(k.nomor, tanya(nama))) + '">' + IKON.wa + 'WhatsApp ' + esc(k.label) + '</a>';
@@ -978,9 +989,9 @@ function renderUnit() {
     '<p class="lok">' + IKON.pin + '<span>' + esc(tx(u.lok)) + '</span></p></div>' +
     '<div class="aksi"><a class="tombol emas kecil apung" href="' + esc(u.situs) + '">' + (lang === 'en' ? 'Visit site' : 'Kunjungi situs') + IKON.situs + '</a>' + tombolKontakUnit(u) + '</div></article>').join('');
   relEl.innerHTML = UNIT.map((u, i) => '<li><button type="button" data-ke="' + i + '" aria-controls="kartu-' + i + '" style="--c:' + u.c + '"><i></i>' + esc(u.pendek) + '</button></li>').join('');
-  if (!bidang.querySelector('.planet')) {
-    bidang.insertAdjacentHTML('beforeend', '<div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin putus"></div>' +
-      UNIT.map((u, i) => '<div class="planet" data-p="' + i + '" style="--c:' + u.c + '"><button type="button" tabindex="-1" data-ke="' + i + '" aria-label="' + esc(u.nama) + '"><span class="cahaya"></span><span class="inti"></span>' + (u.id === 'smp' ? '<span class="cincin-b"></span>' : '') + '<canvas class="bola" width="128" height="128"></canvas>' + (u.id === 'smp' ? '<span class="cincin-d"></span>' : '') + '<span class="nama" aria-hidden="true">' + esc(u.pendek) + '</span></button></div>').join(''));
+  if (!benda.querySelector('.planet')) {
+    bidang.insertAdjacentHTML('beforeend', '<div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin putus"></div>');
+    benda.insertAdjacentHTML('beforeend', UNIT.map((u, i) => '<div class="planet" data-p="' + i + '" style="--c:' + u.c + '"><button type="button" tabindex="-1" data-ke="' + i + '" aria-label="' + esc(u.nama) + '"><span class="cahaya"></span><span class="inti"></span>' + (u.id === 'smp' ? '<span class="cincin-b"></span>' : '') + '<canvas class="bola" width="128" height="128"></canvas>' + (u.id === 'smp' ? '<span class="cincin-d"></span>' : '') + '<span class="nama" aria-hidden="true">' + esc(u.pendek) + '</span></button></div>').join(''));
   }
   setAktif(aktif, true);
   ukurKartu();
@@ -1052,8 +1063,9 @@ function pilihLokasi(i, dariPeta) {
   if (dariPeta) $('#titik [data-lok="' + i + '"]').focus({ preventScroll: true });
 }
 function renderStatis() {
-  const m = MITRA.map((n) => '<span>' + esc(n) + '</span>').join('');
-  $('#jalurMitra').innerHTML = m + '<div style="display:contents" aria-hidden="true">' + m + '</div>';
+  /* tinggi optis: logo lebar dibuat lebih pendek agar bobot visual setara */
+  const logo = (alt) => MITRA.map(([n, f, r]) => { const h = Math.min(38, Math.round(46 * Math.pow(r, -0.35))); return '<img src="img/mitra-' + f + '.webp" alt="' + (alt ? esc(n) : '') + '" width="' + Math.round(h * r) + '" height="' + h + '" decoding="async" style="--h:' + h + '">'; }).join('');
+  $('#jalurMitra').innerHTML = logo(true) + '<div style="display:contents" aria-hidden="true">' + logo(false) + '</div>';
   $('#debuKaki').innerHTML = Array.from({ length: innerWidth < 760 ? 30 : 46 }, () => '<span style="--x:' + (rnd() * 100).toFixed(1) + '%;--s:' + (3 + rnd() * 5).toFixed(1) + 'px;--t:' + (14 + rnd() * 14).toFixed(1) + 's;--d:-' + (rnd() * 28).toFixed(1) + 's;--g:' + (rnd() * 60 - 30).toFixed(0) + 'px;--o:' + (0.35 + rnd() * 0.5).toFixed(2) + '"></span>').join('');
   $('#jaringan').innerHTML = JARINGAN.map(([n, h]) => '<li><a href="' + h + '">' + esc(n) + IKON.situs.replace('<svg', '<svg style="width:14px;height:14px;opacity:.6"') + '</a></li>').join('');
   $('#butir').innerHTML = Array.from({ length: 16 }, () => '<span class="butir" style="--x:' + (rnd() * 100).toFixed(1) + '%;--s:' + (2 + rnd() * 4).toFixed(1) + 'px;--t:' + (7 + rnd() * 7).toFixed(1) + 's;--d:-' + (rnd() * 12).toFixed(1) + 's"></span>').join('');
@@ -1098,7 +1110,7 @@ function setAktif(i, paksa) {
   if (i === aktif && !paksa) return;
   aktif = i;
   $$('.kartu', wadah).forEach((k) => { const on = Number(k.dataset.k) === i; k.classList.toggle('aktif', on); k.inert = !on; });
-  $$('.planet', bidang).forEach((p) => p.classList.toggle('aktif', Number(p.dataset.p) === i));
+  $$('.planet', benda).forEach((p) => p.classList.toggle('aktif', Number(p.dataset.p) === i));
   $$('button', relEl).forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.ke) === i)));
   semesta.classList.toggle('ada-aktif', i >= 0);
   /* deret chip bisa digeser di HP: chip aktif dibawa ke tengah agar tidak terpotong */
@@ -1244,7 +1256,7 @@ function perbaruiJejak() {
 }
 
 /* ---------- orbit unit ---------- */
-let R0 = 200, lebarAwan = 900;
+let R0 = 200, R0dasar = 200, lebarAwan = 900;
 const ORBIT = [0.3, 0.44, 0.58, 0.72, 0.86, 1], ORBIT_HP = [0.38, 0.5, 0.62, 0.75, 0.88, 1];
 let orbitAktif = ORBIT;
 function ukurKartu() {
@@ -1252,26 +1264,76 @@ function ukurKartu() {
   ks.forEach((k) => { k.style.height = ''; });
   const t = Math.max(...ks.map((k) => k.offsetHeight));
   wadah.style.height = t + 'px'; ks.forEach((k) => { k.style.height = t + 'px'; });
+  if (geoOrbit) ukurOrbit();
 }
 function ukur() {
   ukurKartu();
   DPR = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-  R0 = Math.min(innerWidth * (innerWidth < 900 ? 0.43 : 0.42), innerHeight * (innerWidth < 900 ? 0.32 : 0.44));
+  R0 = R0dasar = Math.min(innerWidth * (innerWidth < 900 ? 0.43 : 0.42), innerHeight * (innerWidth < 900 ? 0.32 : 0.44));
   lebarAwan = awanKi.offsetWidth;
   aturPeta();
   if (typeof pasangPelat === 'function') { kP = fPanggung.offsetWidth / 1440 || 1; fPanggung.style.setProperty('--k', kP.toFixed(4)); }
   orbitAktif = innerWidth < 900 ? ORBIT_HP : ORBIT;
-  $$('.cincin', bidang).forEach((c, i) => { const r = R0 * orbitAktif[i]; c.style.width = c.style.height = 2 * r + 'px'; });
+  ukurOrbit();
   $('#jejak').setAttribute('viewBox', '0 0 ' + innerWidth + ' ' + innerHeight);
 }
+/* Planet & pusat digambar di lapisan datar; letaknya = proyeksi titik pada bidang orbit
+   (rotateX 64°, perspective 1400px dari tengah .orbit). Dulu planet berada di dalam bidang 3D
+   dan Safari memotongnya menjadi dua (separuh bawah tampil warna polos). */
+const MIRING_ORBIT = 64 * Math.PI / 180, KOS_O = Math.cos(MIRING_ORBIT), SIN_O = Math.sin(MIRING_ORBIT), PERSPEKTIF = 1400;
+let geoOrbit = null;
+function ukurOrbit() {
+  /* ukuran & letak orbit untuk keadaan aktif: planet terdepan tidak boleh tertimpa baris chip */
+  const P = PERSPEKTIF, maks = orbitAktif[orbitAktif.length - 1];
+  bidang.style.top = ''; semesta.style.removeProperty('--judul-y'); semesta.classList.remove('judul-hilang');
+  const oy = orbitEl.clientHeight / 2, by0 = bidang.offsetTop;
+  const panel = $('.panel-unit', semesta), jd = $('.semesta-judul', semesta), h2 = $('h2', jd);
+  const bawah = panel.offsetTop + relEl.offsetTop - 8;
+  const tinggiJudul = (h2.offsetTop + h2.offsetHeight) * 0.46;
+  const pad = 24 * 1.4 * (innerWidth <= 900 ? 0.8 : 1) + 4;
+  const ekstrem = (by, R) => {
+    const Rm = R * maks, kU = P / (P + Rm * SIN_O), kD = P / (P - Rm * SIN_O);
+    return [oy + (by - Rm * KOS_O - oy) * kU - pad * kU, oy + (by + Rm * KOS_O - oy) * kD + pad * kD];
+  };
+  const pas = (atas, R) => {
+    let by = by0, [t, b] = ekstrem(by, R);
+    if (t >= atas && b <= bawah) return { by, ok: true };
+    for (let n = 0; n < 3; n++) { by += (atas + bawah) / 2 - (t + b) / 2; [t, b] = ekstrem(by, R); }
+    return { by, ok: t >= atas - 1 && b <= bawah + 1 };
+  };
+  const judulTersembunyi = matchMedia('(max-height:500px)').matches;
+  const atasBiasa = judulTersembunyi ? 12 : jd.offsetTop - 18 + tinggiJudul + 8, atasNaik = 12 + tinggiJudul + 8;
+  let R = R0dasar, h = pas(atasBiasa, R), judulY = null, hilang = false;
+  if (!h.ok && !judulTersembunyi) {
+    judulY = 12 - jd.offsetTop;
+    for (R = R0dasar; R >= R0dasar * 0.85 && !(h = pas(atasNaik, R)).ok; R *= 0.97);
+    if (!h.ok) { judulY = null; hilang = true; }
+  }
+  if (!h.ok) {
+    for (R = R0dasar; R > R0dasar * 0.6 && !(h = pas(12, R)).ok; R *= 0.96);
+    if (!h.ok) { R = Math.max(R, R0dasar * 0.6); h = pas(12, R); }
+  }
+  R0 = R;
+  if (Math.abs(h.by - by0) > 0.5) bidang.style.top = h.by.toFixed(1) + 'px';
+  if (judulY != null) semesta.style.setProperty('--judul-y', judulY.toFixed(0) + 'px');
+  semesta.classList.toggle('judul-hilang', hilang);
+  $$('.cincin', bidang).forEach((c, i) => { const r = R0 * orbitAktif[i]; c.style.width = c.style.height = 2 * r + 'px'; });
+  geoOrbit = { bx: bidang.offsetLeft, by: bidang.offsetTop, ox: orbitEl.clientWidth / 2, oy };
+  $('.pusat', benda).style.transform = 'translate(' + geoOrbit.bx + 'px,' + geoOrbit.by + 'px)';
+}
 function gerakOrbit(t, p) {
-  const buka = Math.min(1, p / 0.05), e = 1 - Math.pow(1 - buka, 3);
-  if (Math.abs(e - (gerakOrbit.e ?? -1)) > 0.004) { bidang.style.setProperty('--e', e.toFixed(3)); gerakOrbit.e = e; }
-  $$('.planet', bidang).forEach((el, i) => {
+  if (!geoOrbit) ukurOrbit();
+  const G = geoOrbit, buka = Math.min(1, p / 0.05), e = 1 - Math.pow(1 - buka, 3);
+  if (Math.abs(e - (gerakOrbit.e ?? -1)) > 0.004) { benda.style.setProperty('--e', e.toFixed(3)); gerakOrbit.e = e; }
+  $$('.planet', benda).forEach((el, i) => {
     const r = R0 * orbitAktif[i] * e;
     const pc = 0.12 + (i + 0.5) / UNIT.length * 0.86;
     const a = Math.PI / 2 + (pc - p) * 6.4 + Math.sin(t * 0.45 + i * 1.7) * 0.08;
-    el.style.transform = 'translate3d(' + (Math.cos(a) * r).toFixed(1) + 'px,' + (Math.sin(a) * r).toFixed(1) + 'px,0) rotateX(-64deg) scale(' + e.toFixed(3) + ')';
+    const X = Math.cos(a) * r, Y = Math.sin(a) * r, z = Y * SIN_O, k = PERSPEKTIF / (PERSPEKTIF - z);
+    const sx = G.ox + (G.bx + X - G.ox) * k, sy = G.oy + (G.by + Y * KOS_O - G.oy) * k;
+    el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) scale(' + (e * k).toFixed(3) + ')';
+    const zi = String(1000 + Math.round(z));
+    if (el.style.zIndex !== zi) el.style.zIndex = zi;
   });
 }
 
@@ -1307,7 +1369,7 @@ function siapkanPlanet() {
   Promise.all([...TEKSTUR.map((n) => muat('img/planet-' + n + '.webp')), muat('img/planet-sd-awan.webp')]).then((ims) => {
     const awan = ambil(ims[6]);
     planetData = TEKSTUR.map((n, i) => {
-      const kanvas = bidang.querySelector('.planet[data-p="' + i + '"] .bola');
+      const kanvas = benda.querySelector('.planet[data-p="' + i + '"] .bola');
       const t = ambil(ims[i]), aw = n === 'sd' ? awan : null;
       return { kanvas, cx: kanvas.getContext('2d'), img: new ImageData(SB, SB), t, aw, geo: geometri(MIRING[i], t, aw), warna: keRgb(UNIT[i].c), sudut: i * 0.17 };
     });
