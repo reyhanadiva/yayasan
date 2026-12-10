@@ -165,10 +165,9 @@ html.lenis{scroll-behavior:auto!important}
 .hero-teks h1 em{font-style:italic;color:var(--langit);font-weight:400}
 .kata{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);animation:kata .9s var(--ease) forwards;animation-delay:calc(var(--i)*90ms + 200ms)}
 @keyframes kata{to{opacity:1;transform:none;filter:none}}
-.tiga{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px;font:500 clamp(18px,1.8vw,24px)/1.2 var(--f-judul);color:var(--putih)}
-.tiga span{animation:kilau 6s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
+.hero-teks h1 .nama-hero{display:block;margin:0 auto clamp(14px,1.8vw,24px);font:600 clamp(19px,2.1vw,30px)/1.25 var(--f-teks);letter-spacing:.005em;color:var(--putih);text-shadow:0 2px 18px rgba(5,11,26,.85)}
+.nama-hero span{display:inline-block;animation:kilau 6s ease-in-out infinite;animation-delay:calc(var(--i)*2s)}
 @keyframes kilau{0%,70%,100%{color:var(--putih);text-shadow:none}35%{color:#FFE9A8;text-shadow:0 0 18px rgba(255,201,60,.7)}}
-.tiga i{font-style:normal;color:var(--biru)}
 .hero-teks .aksi{justify-content:center;margin-top:34px}
 .aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .gulir{position:absolute;left:50%;bottom:calc(10svh + 30px);transform:translateX(-50%);font-size:13px;color:var(--lembut);white-space:nowrap}
@@ -560,6 +559,8 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
 .identitas .logo-kaki{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:600 19px/1.25 var(--f-judul)}
 .identitas .logo-kaki img{width:44px}
 .identitas .tag{margin-top:12px;font:italic 500 18px/1.4 var(--f-judul);color:var(--langit)}
+.identitas-aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tombol.sosial{gap:8px}
 .legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:22px 0 30px;border-top:1px solid rgba(143,211,255,.12);font-size:14px;color:var(--lembut)}
 @media(max-width:960px){.kaki-grid{grid-template-columns:1fr 1fr}.kaki .identitas,.kaki .kunjungi{grid-column:1/-1}.kaki .identitas{order:-1}.kaki .kunjungi{order:2}}
 @media(max-width:520px){.kaki-grid{gap:30px 20px}.kaki-grid>nav:last-child{grid-column:1/-1}}
@@ -643,8 +644,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
     </div>
     <div class="kilat" id="kilat" aria-hidden="true"></div>
     <div class="hero-teks" id="heroTeks">
-      <h1 id="judul-hero"><span class="sr" lang="id">Yayasan Taqwa Cerdas Kreatif: </span><span lang="en"><span class="kata" style="--i:0">To</span> <span class="kata" style="--i:1">be</span> <span class="kata" style="--i:2">the</span> <em class="kata" style="--i:3">finest</em> <span class="kata" style="--i:4">school</span><br><span class="kata" style="--i:5">in</span> <span class="kata" style="--i:6">the</span> <span class="kata" style="--i:7">world.</span></span></h1>
-      <p class="tiga"><span style="--i:0">Taqwa</span><i aria-hidden="true">✦</i><span style="--i:1">Cerdas</span><i aria-hidden="true">✦</i><span style="--i:2">Kreatif</span></p>
+      <h1 id="judul-hero"><span class="nama-hero kata" lang="id" style="--i:-1">Yayasan <span style="--i:0">Taqwa</span> <span style="--i:1">Cerdas</span> <span style="--i:2">Kreatif</span></span><span class="sr">: </span><span lang="en"><span class="kata" style="--i:0">To</span> <span class="kata" style="--i:1">be</span> <span class="kata" style="--i:2">the</span> <em class="kata" style="--i:3">finest</em> <span class="kata" style="--i:4">school</span><br><span class="kata" style="--i:5">in</span> <span class="kata" style="--i:6">the</span> <span class="kata" style="--i:7">world.</span></span></h1>
       <div class="aksi">
         <a class="tombol emas besar apung" href="https://alfacentauri.sch.id/yayasan/info_ppdb.php" data-en="Admissions for every level">Info SPMB semua jenjang</a>
       </div>
@@ -856,7 +856,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
       <div class="identitas">
         <a class="logo-kaki" href="#hero"><img src="img/logo-yayasan-putih.png" alt=""><span>Yayasan Taqwa<br>Cerdas Kreatif</span></a>
         <p class="tag" lang="en">To be the finest school in the world.</p>
-        <a class="tombol emas kecil" style="margin-top:18px" href="https://alfacentauri.sch.id/yayasan/info_ppdb.php" data-en="Admissions →">Info SPMB →</a>
+        <div class="identitas-aksi"><a class="tombol emas kecil" href="https://alfacentauri.sch.id/yayasan/info_ppdb.php" data-en="Admissions →">Info SPMB →</a><a class="tombol garis kecil sosial" href="https://www.linkedin.com/company/yayasan-taqwa-cerdas-kreatif/" aria-label="LinkedIn Yayasan Taqwa Cerdas Kreatif"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a></div>
       </div>
       <nav aria-label="Jelajahi" data-en-label="Explore">
         <h3 data-en="Explore">Jelajahi</h3>
@@ -871,7 +871,7 @@ html:not(.js) .layar{position:relative;opacity:1;visibility:visible;min-height:1
         <h3 data-en="Visit us">Kunjungi kami</h3>
         <ul>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Diponegoro+No.+48+Bandung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Foundation office: Jl. Diponegoro No. 48, Bandung Wetan, Bandung">Kantor Yayasan: Jl. Diponegoro No. 48, Bandung Wetan, Bandung</span></a></li>
-          <li><a href="https://www.linkedin.com/company/yayasan-taqwa-cerdas-kreatif/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6"/></svg>LinkedIn Yayasan</a></li>
+          <li><a href="https://www.linkedin.com/company/yayasan-taqwa-cerdas-kreatif/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6"/></svg><span data-en="Foundation on LinkedIn">LinkedIn Yayasan</span></a></li>
           <li><span class="tunggu"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="Foundation WhatsApp &amp; email: coming soon">WhatsApp &amp; email Yayasan: menyusul</span></span></li>
         </ul>
       </div>
